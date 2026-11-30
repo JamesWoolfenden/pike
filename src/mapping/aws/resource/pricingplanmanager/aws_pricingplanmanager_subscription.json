@@ -1,7 +1,6 @@
 [
   {
     "apply": [
-      "cloudwatch:GetMetricData",
       "pricingplanmanager:AssociateResourcesToSubscription",
       "pricingplanmanager:CancelSubscription",
       "pricingplanmanager:CancelSubscriptionChange",
@@ -9,23 +8,27 @@
       "pricingplanmanager:DisassociateResourcesFromSubscription",
       "pricingplanmanager:GetSubscription",
       "pricingplanmanager:ListSubscriptions",
-      "pricingplanmanager:UpdateSubscription",
-      "shield:ListProtections"
+      "pricingplanmanager:UpdateSubscription"
     ],
     "attributes": {},
+    "attributeValues": {
+      "approval_mode": {
+        "IMMEDIATE": [
+          "pricingplanmanager:ApprovePaidSubscription"
+        ]
+      }
+    },
     "destroy": [
       "pricingplanmanager:CancelSubscription",
       "pricingplanmanager:CancelSubscriptionChange",
       "pricingplanmanager:GetSubscription"
     ],
     "modify": [
-      "cloudwatch:GetMetricData",
       "pricingplanmanager:AssociateResourcesToSubscription",
       "pricingplanmanager:CancelSubscriptionChange",
       "pricingplanmanager:DisassociateResourcesFromSubscription",
       "pricingplanmanager:GetSubscription",
-      "pricingplanmanager:UpdateSubscription",
-      "shield:ListProtections"
+      "pricingplanmanager:UpdateSubscription"
     ],
     "plan": []
   }

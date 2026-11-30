@@ -1,8 +1,10 @@
 package pike_test
 
 import (
+	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"testing"
 
 	"github.com/hashicorp/hcl/v2"
@@ -36,7 +38,7 @@ func TestGetResources(t *testing.T) {
 			"no_dir",
 			args{file, ""},
 			[]pike.ResourceV2{{
-				"resource", "aws_s3_bucket", "pike", "aws", []string{"bucket"}, "", nil,
+				"resource", "aws_s3_bucket", "pike", "aws", []string{"bucket"}, "", map[string][]string{"bucket": {"test"}},
 			}},
 			false,
 		},
@@ -44,7 +46,7 @@ func TestGetResources(t *testing.T) {
 			"dir",
 			args{file, "../testdata/scan/examples/simple"},
 			[]pike.ResourceV2{{
-				"resource", "aws_s3_bucket", "pike", "aws", []string{"bucket"}, "", nil,
+				"resource", "aws_s3_bucket", "pike", "aws", []string{"bucket"}, "", map[string][]string{"bucket": {"test"}},
 			}},
 			false,
 		},
@@ -53,10 +55,10 @@ func TestGetResources(t *testing.T) {
 			args{moduleFile, "../testdata/modules/examples/local"},
 			[]pike.ResourceV2{
 				{
-					"resource", "aws_s3_bucket", "pike", "aws", []string{"name"}, "", nil,
+					"resource", "aws_s3_bucket", "pike", "aws", []string{"name"}, "", map[string][]string{"name": {"bucket"}},
 				},
 				{
-					"module", "local", "", "local", []string{"source"}, "", nil,
+					"module", "local", "", "local", []string{"source"}, "", map[string][]string{"source": {"../../"}},
 				},
 			},
 			false,
@@ -66,9 +68,9 @@ func TestGetResources(t *testing.T) {
 			args{moduleFile, "../testdata/modules/examples/rubbish"},
 			[]pike.ResourceV2{
 				{
-					"resource", "aws_s3_bucket", "pike", "aws", []string{"name"}, "", nil,
+					"resource", "aws_s3_bucket", "pike", "aws", []string{"name"}, "", map[string][]string{"name": {"bucket"}},
 				},
-				{"module", "local", "", "local", []string{"source"}, "", nil},
+				{"module", "local", "", "local", []string{"source"}, "", map[string][]string{"source": {"../../"}}},
 			},
 			false,
 		},
@@ -132,7 +134,7 @@ func Test_getLocalModules(t *testing.T) {
 				"aws",
 				[]string{"name"},
 				"",
-				nil,
+				map[string][]string{"name": {"bucket"}},
 			}},
 			false,
 		},
@@ -274,6 +276,58 @@ func TestGetBlockAttributeValues(t *testing.T) {
 	want := map[string][]string{
 		"subresource_names":    {"redisCache"},
 		"private_dns_zone_ids": {"/subscriptions/037ce662-dfc1-4b8b-a8a7-6c414b540ed6/resourceGroups/pike/providers/Microsoft.Network/privateDnsZones/private.beer"},
+		"resource_group_name":  {"pike"},
+		"location":             {"uksouth"},
+		"subnet_id":            {"/subscriptions/037ce662-dfc1-4b8b-a8a7-6c414b540ed6/resourceGroups/pike/providers/Microsoft.Network/virtualNetworks/pike/subnets/pike"},
+		"name":                 {"pike", "cachy", "default"},
+	}
+	// Attribute iteration order is map order, so compare per key with
+	// order-insensitive values for the repeated "name" key.
+	if len(got) != len(want) {
+		t.Fatalf("GetBlockAttributeValues() = %v, want %v", got, want)
+	}
+
+	for key, values := range want {
+		gotValues := append([]string(nil), got[key]...)
+		wantValues := append([]string(nil), values...)
+
+		sort.Strings(gotValues)
+		sort.Strings(wantValues)
+
+		if !reflect.DeepEqual(gotValues, wantValues) {
+			t.Errorf("GetBlockAttributeValues()[%q] = %v, want %v", key, got[key], values)
+		}
+	}
+}
+
+func TestGetBlockAttributeValuesScalar(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	file := filepath.Join(dir, "main.tf")
+
+	src := `resource "aws_pricingplanmanager_subscription" "pike" {
+  plan_family   = "CloudFront"
+  approval_mode = "IMMEDIATE"
+  usage_level   = var.level
+  label         = "pre-${var.x}"
+  enabled       = true
+}
+`
+	if err := os.WriteFile(file, []byte(src), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	body, err := pike.GetResourceBlocks(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got := pike.GetBlockAttributeValues(nil, body.Blocks[0])
+
+	want := map[string][]string{
+		"plan_family":   {"CloudFront"},
+		"approval_mode": {"IMMEDIATE"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("GetBlockAttributeValues() = %v, want %v", got, want)
