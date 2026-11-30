@@ -1,0 +1,17 @@
+[
+  {
+    "apply": [
+      "notifications:AssociateOrganizationalUnit",
+      "notifications:DisassociateOrganizationalUnit",
+      "notifications:GetNotificationConfiguration",
+      "notifications:ListOrganizationalUnits"
+    ],
+    "attributes": {},
+    "destroy": [
+      "notifications:DisassociateOrganizationalUnit",
+      "notifications:ListOrganizationalUnits"
+    ],
+    "modify": [],
+    "plan": []
+  }
+]

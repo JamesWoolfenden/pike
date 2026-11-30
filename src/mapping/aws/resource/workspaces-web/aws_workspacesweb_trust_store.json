@@ -1,0 +1,32 @@
+[
+  {
+    "apply": [
+      "workspaces-web:CreateTrustStore",
+      "workspaces-web:DeleteTrustStore",
+      "workspaces-web:GetTrustStore",
+      "workspaces-web:GetTrustStoreCertificate",
+      "workspaces-web:ListTagsForResource",
+      "workspaces-web:ListTrustStoreCertificates",
+      "workspaces-web:UpdateTrustStore"
+    ],
+    "attributes": {
+      "tags": [
+        "workspaces-web:TagResource",
+        "workspaces-web:UntagResource"
+      ]
+    },
+    "destroy": [
+      "workspaces-web:DeleteTrustStore",
+      "workspaces-web:GetTrustStore",
+      "workspaces-web:GetTrustStoreCertificate"
+    ],
+    "modify": [
+      "workspaces-web:GetTrustStore",
+      "workspaces-web:GetTrustStoreCertificate",
+      "workspaces-web:ListTagsForResource",
+      "workspaces-web:ListTrustStoreCertificates",
+      "workspaces-web:UpdateTrustStore"
+    ],
+    "plan": []
+  }
+]

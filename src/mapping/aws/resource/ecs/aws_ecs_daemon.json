@@ -1,0 +1,33 @@
+[
+  {
+    "apply": [
+      "ecs:CreateDaemon",
+      "ecs:DeleteDaemon",
+      "ecs:DescribeDaemon",
+      "ecs:DescribeDaemonDeployments",
+      "ecs:ListDaemonDeployments",
+      "ecs:ListTagsForResource",
+      "ecs:UpdateDaemon",
+      "iam:PassRole"
+    ],
+    "attributes": {
+      "tags": [
+        "ecs:TagResource",
+        "ecs:UntagResource"
+      ]
+    },
+    "destroy": [
+      "ecs:DeleteDaemon",
+      "ecs:DescribeDaemon"
+    ],
+    "modify": [
+      "ecs:DescribeDaemon",
+      "ecs:DescribeDaemonDeployments",
+      "ecs:ListDaemonDeployments",
+      "ecs:ListTagsForResource",
+      "ecs:UpdateDaemon",
+      "iam:PassRole"
+    ],
+    "plan": []
+  }
+]

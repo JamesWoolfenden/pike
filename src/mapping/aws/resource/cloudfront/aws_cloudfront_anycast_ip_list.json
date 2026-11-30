@@ -1,0 +1,27 @@
+[
+  {
+    "apply": [
+      "cloudfront:CreateAnycastIpList",
+      "cloudfront:DeleteAnycastIpList",
+      "cloudfront:GetAnycastIpList",
+      "cloudfront:ListTagsForResource",
+      "cloudfront:UpdateAnycastIpList"
+    ],
+    "attributes": {
+      "tags": [
+        "cloudfront:TagResource",
+        "cloudfront:UntagResource"
+      ]
+    },
+    "destroy": [
+      "cloudfront:DeleteAnycastIpList",
+      "cloudfront:GetAnycastIpList"
+    ],
+    "modify": [
+      "cloudfront:GetAnycastIpList",
+      "cloudfront:ListTagsForResource",
+      "cloudfront:UpdateAnycastIpList"
+    ],
+    "plan": []
+  }
+]

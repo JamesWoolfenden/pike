@@ -1,0 +1,30 @@
+[
+  {
+    "apply": [
+      "iam:PassRole",
+      "observabilityadmin:CreateDatasetIntegration",
+      "observabilityadmin:DeleteDatasetIntegration",
+      "observabilityadmin:GetDatasetIntegration",
+      "observabilityadmin:ListTagsForResource",
+      "observabilityadmin:UpdateDatasetIntegration"
+    ],
+    "attributes": {
+      "tags": [
+        "observabilityadmin:TagResource",
+        "observabilityadmin:UntagResource"
+      ]
+    },
+    "destroy": [
+      "observabilityadmin:DeleteDatasetIntegration",
+      "observabilityadmin:GetDatasetIntegration",
+      "observabilityadmin:ListTagsForResource"
+    ],
+    "modify": [
+      "iam:PassRole",
+      "observabilityadmin:GetDatasetIntegration",
+      "observabilityadmin:ListTagsForResource",
+      "observabilityadmin:UpdateDatasetIntegration"
+    ],
+    "plan": []
+  }
+]

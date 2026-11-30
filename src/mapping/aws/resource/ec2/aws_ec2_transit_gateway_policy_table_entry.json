@@ -1,0 +1,20 @@
+[
+  {
+    "apply": [
+      "ec2:CreateTransitGatewayPolicyTableEntry",
+      "ec2:DeleteTransitGatewayPolicyTableEntry",
+      "ec2:GetTransitGatewayPolicyTableEntries",
+      "ec2:ModifyTransitGatewayPolicyTableEntry"
+    ],
+    "attributes": {},
+    "destroy": [
+      "ec2:DeleteTransitGatewayPolicyTableEntry",
+      "ec2:GetTransitGatewayPolicyTableEntries"
+    ],
+    "modify": [
+      "ec2:GetTransitGatewayPolicyTableEntries",
+      "ec2:ModifyTransitGatewayPolicyTableEntry"
+    ],
+    "plan": []
+  }
+]

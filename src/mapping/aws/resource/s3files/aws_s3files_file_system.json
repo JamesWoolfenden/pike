@@ -1,0 +1,47 @@
+[
+  {
+    "apply": [
+      "events:DeleteRule",
+      "events:DescribeRule",
+      "events:ListRules",
+      "events:ListTargetsByRule",
+      "events:PutRule",
+      "events:PutTargets",
+      "events:RemoveTargets",
+      "iam:PassRole",
+      "kms:CreateGrant",
+      "kms:DescribeKey",
+      "kms:GenerateDataKeyWithoutPlaintext",
+      "s3:GetBucketNotification",
+      "s3:PutBucketNotification",
+      "s3files:CreateFileSystem",
+      "s3files:DeleteFileSystem",
+      "s3files:GetFileSystem",
+      "s3files:GetSynchronizationConfiguration",
+      "s3files:ListTagsForResource",
+      "s3files:PutSynchronizationConfiguration"
+    ],
+    "attributes": {
+      "tags": [
+        "s3files:TagResource",
+        "s3files:UntagResource"
+      ]
+    },
+    "destroy": [
+      "events:DeleteRule",
+      "events:DescribeRule",
+      "events:ListTargetsByRule",
+      "events:PutRule",
+      "events:RemoveTargets",
+      "s3files:DeleteFileSystem",
+      "s3files:GetFileSystem"
+    ],
+    "modify": [
+      "s3files:GetFileSystem",
+      "s3files:GetSynchronizationConfiguration",
+      "s3files:ListTagsForResource",
+      "s3files:PutSynchronizationConfiguration"
+    ],
+    "plan": []
+  }
+]

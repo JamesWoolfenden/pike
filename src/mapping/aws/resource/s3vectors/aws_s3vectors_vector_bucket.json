@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "kms:GenerateDataKey",
+      "s3vectors:CreateVectorBucket",
+      "s3vectors:DeleteVectorBucket",
+      "s3vectors:GetVectorBucket",
+      "s3vectors:ListTagsForResource"
+    ],
+    "attributes": {
+      "tags": [
+        "s3vectors:TagResource",
+        "s3vectors:UntagResource"
+      ]
+    },
+    "destroy": [
+      "s3vectors:DeleteVectorBucket",
+      "s3vectors:GetVectorBucket"
+    ],
+    "modify": [
+      "s3vectors:GetVectorBucket",
+      "s3vectors:ListTagsForResource"
+    ],
+    "plan": []
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "apply": [
+      "kafka-cluster:AlterTopic",
+      "kafka-cluster:AlterTopicDynamicConfiguration",
+      "kafka-cluster:Connect",
+      "kafka-cluster:CreateTopic",
+      "kafka-cluster:DeleteTopic",
+      "kafka-cluster:DescribeTopic",
+      "kafka-cluster:DescribeTopicDynamicConfiguration"
+    ],
+    "attributes": {},
+    "destroy": [
+      "kafka-cluster:Connect",
+      "kafka-cluster:DeleteTopic",
+      "kafka-cluster:DescribeTopic",
+      "kafka-cluster:DescribeTopicDynamicConfiguration"
+    ],
+    "modify": [
+      "kafka-cluster:AlterTopic",
+      "kafka-cluster:AlterTopicDynamicConfiguration",
+      "kafka-cluster:Connect",
+      "kafka-cluster:DescribeTopic"
+    ],
+    "plan": []
+  }
+]

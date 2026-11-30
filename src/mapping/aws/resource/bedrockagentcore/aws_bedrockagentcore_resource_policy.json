@@ -1,0 +1,19 @@
+[
+  {
+    "apply": [
+      "bedrock-agentcore:DeleteResourcePolicy",
+      "bedrock-agentcore:GetResourcePolicy",
+      "bedrock-agentcore:PutResourcePolicy"
+    ],
+    "attributes": {},
+    "destroy": [
+      "bedrock-agentcore:DeleteResourcePolicy",
+      "bedrock-agentcore:GetResourcePolicy"
+    ],
+    "modify": [
+      "bedrock-agentcore:GetResourcePolicy",
+      "bedrock-agentcore:PutResourcePolicy"
+    ],
+    "plan": []
+  }
+]

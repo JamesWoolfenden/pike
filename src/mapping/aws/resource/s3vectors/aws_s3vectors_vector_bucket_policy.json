@@ -1,0 +1,19 @@
+[
+  {
+    "apply": [
+      "s3vectors:DeleteVectorBucketPolicy",
+      "s3vectors:GetVectorBucketPolicy",
+      "s3vectors:PutVectorBucketPolicy"
+    ],
+    "attributes": {},
+    "destroy": [
+      "s3vectors:DeleteVectorBucketPolicy",
+      "s3vectors:GetVectorBucketPolicy"
+    ],
+    "modify": [
+      "s3vectors:GetVectorBucketPolicy",
+      "s3vectors:PutVectorBucketPolicy"
+    ],
+    "plan": []
+  }
+]

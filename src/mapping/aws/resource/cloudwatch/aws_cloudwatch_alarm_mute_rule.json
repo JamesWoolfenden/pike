@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "cloudwatch:DeleteAlarmMuteRule",
+      "cloudwatch:GetAlarmMuteRule",
+      "cloudwatch:ListTagsForResource",
+      "cloudwatch:PutAlarmMuteRule"
+    ],
+    "attributes": {
+      "tags": [
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource"
+      ]
+    },
+    "destroy": [
+      "cloudwatch:DeleteAlarmMuteRule",
+      "cloudwatch:GetAlarmMuteRule"
+    ],
+    "modify": [
+      "cloudwatch:GetAlarmMuteRule",
+      "cloudwatch:PutAlarmMuteRule"
+    ],
+    "plan": []
+  }
+]

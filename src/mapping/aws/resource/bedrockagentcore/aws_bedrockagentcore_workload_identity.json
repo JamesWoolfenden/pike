@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "bedrock-agentcore:CreateWorkloadIdentity",
+      "bedrock-agentcore:DeleteWorkloadIdentity",
+      "bedrock-agentcore:GetWorkloadIdentity",
+      "bedrock-agentcore:ListTagsForResource",
+      "bedrock-agentcore:UpdateWorkloadIdentity"
+    ],
+    "attributes": {
+      "tags": [
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:UntagResource"
+      ]
+    },
+    "destroy": [
+      "bedrock-agentcore:DeleteWorkloadIdentity"
+    ],
+    "modify": [
+      "bedrock-agentcore:GetWorkloadIdentity",
+      "bedrock-agentcore:ListTagsForResource",
+      "bedrock-agentcore:UpdateWorkloadIdentity"
+    ],
+    "plan": []
+  }
+]

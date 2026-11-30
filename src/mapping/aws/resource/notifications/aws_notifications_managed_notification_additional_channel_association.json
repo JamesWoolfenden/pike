@@ -1,0 +1,22 @@
+[
+  {
+    "apply": [
+      "notifications:AssociateManagedNotificationAdditionalChannel",
+      "notifications:DisassociateManagedNotificationAdditionalChannel",
+      "notifications:ListManagedNotificationChannelAssociations",
+      "notifications:SubscribeSensitiveEvents",
+      "notifications:UpdateManagedNotificationChannelAssociation"
+    ],
+    "attributes": {},
+    "destroy": [
+      "notifications:DisassociateManagedNotificationAdditionalChannel",
+      "notifications:ListManagedNotificationChannelAssociations"
+    ],
+    "modify": [
+      "notifications:ListManagedNotificationChannelAssociations",
+      "notifications:SubscribeSensitiveEvents",
+      "notifications:UpdateManagedNotificationChannelAssociation"
+    ],
+    "plan": []
+  }
+]

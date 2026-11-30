@@ -1,0 +1,15 @@
+[
+  {
+    "apply": [
+      "ecr:DeregisterPullTimeUpdateExclusion",
+      "ecr:ListPullTimeUpdateExclusions",
+      "ecr:RegisterPullTimeUpdateExclusion"
+    ],
+    "attributes": {},
+    "destroy": [
+      "ecr:DeregisterPullTimeUpdateExclusion"
+    ],
+    "modify": [],
+    "plan": []
+  }
+]

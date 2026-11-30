@@ -1,0 +1,63 @@
+[
+  {
+    "apply": [
+      "ec2:CreateVpcEndpoint",
+      "ec2:DeleteVpcEndpoints",
+      "ec2:DescribeVpcEndpoints",
+      "ec2:ModifyVpcEndpoint",
+      "iam:PassRole",
+      "sso:CreateApplication",
+      "sso:DeleteApplication",
+      "sso:DescribeApplication",
+      "sso:GetApplicationAccessScope",
+      "sso:GetApplicationAuthenticationMethod",
+      "sso:GetApplicationGrant",
+      "sso:ListApplicationAccessScopes",
+      "sso:ListApplicationAuthenticationMethods",
+      "sso:ListApplicationGrants",
+      "sso:ListApplications",
+      "sso:PutApplicationAccessScope",
+      "sso:PutApplicationAuthenticationMethod",
+      "sso:PutApplicationGrant",
+      "sso:UpdateApplication",
+      "transfer:CreateWebApp",
+      "transfer:DeleteWebApp",
+      "transfer:DeleteWebAppCustomization",
+      "transfer:DescribeWebApp",
+      "transfer:DescribeWebAppCustomization",
+      "transfer:UnTagResource",
+      "transfer:UpdateWebApp",
+      "transfer:UpdateWebAppCustomization"
+    ],
+    "attributes": {
+      "tags": [
+        "transfer:TagResource"
+      ]
+    },
+    "destroy": [
+      "ec2:DeleteVpcEndpoints",
+      "ec2:DescribeVpcEndpoints",
+      "sso:DeleteApplication",
+      "sso:DescribeApplication",
+      "transfer:DeleteWebApp"
+    ],
+    "modify": [
+      "ec2:DescribeVpcEndpoints",
+      "ec2:ModifyVpcEndpoint",
+      "iam:PassRole",
+      "sso:DescribeApplication",
+      "sso:GetApplicationGrant",
+      "sso:ListApplicationGrants",
+      "sso:ListApplications",
+      "sso:PutApplicationGrant",
+      "sso:UpdateApplication",
+      "transfer:DeleteWebAppCustomization",
+      "transfer:DescribeWebApp",
+      "transfer:DescribeWebAppCustomization",
+      "transfer:UnTagResource",
+      "transfer:UpdateWebApp",
+      "transfer:UpdateWebAppCustomization"
+    ],
+    "plan": []
+  }
+]

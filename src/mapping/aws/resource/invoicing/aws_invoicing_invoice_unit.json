@@ -1,0 +1,24 @@
+[
+  {
+    "apply": [
+      "invoicing:CreateInvoiceUnit",
+      "invoicing:DeleteInvoiceUnit",
+      "invoicing:GetInvoiceUnit",
+      "invoicing:ListTagsForResource",
+      "invoicing:UpdateInvoiceUnit"
+    ],
+    "attributes": {
+      "tags": [
+        "invoicing:TagResource",
+        "invoicing:UntagResource"
+      ]
+    },
+    "destroy": [
+      "invoicing:DeleteInvoiceUnit"
+    ],
+    "modify": [
+      "invoicing:UpdateInvoiceUnit"
+    ],
+    "plan": []
+  }
+]

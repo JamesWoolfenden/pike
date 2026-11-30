@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "s3files:CreateAccessPoint",
+      "s3files:DeleteAccessPoint",
+      "s3files:GetAccessPoint",
+      "s3files:ListTagsForResource"
+    ],
+    "attributes": {
+      "tags": [
+        "s3files:TagResource",
+        "s3files:UntagResource"
+      ]
+    },
+    "destroy": [
+      "s3files:DeleteAccessPoint",
+      "s3files:GetAccessPoint"
+    ],
+    "modify": [
+      "s3files:GetAccessPoint",
+      "s3files:ListTagsForResource"
+    ],
+    "plan": []
+  }
+]

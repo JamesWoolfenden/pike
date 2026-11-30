@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "bedrock-agentcore:CreateBrowserProfile",
+      "bedrock-agentcore:DeleteBrowserProfile",
+      "bedrock-agentcore:GetBrowserProfile",
+      "bedrock-agentcore:ListTagsForResource"
+    ],
+    "attributes": {
+      "tags": [
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:UntagResource"
+      ]
+    },
+    "destroy": [
+      "bedrock-agentcore:DeleteBrowserProfile",
+      "bedrock-agentcore:GetBrowserProfile"
+    ],
+    "modify": [
+      "bedrock-agentcore:GetBrowserProfile",
+      "bedrock-agentcore:ListTagsForResource"
+    ],
+    "plan": []
+  }
+]
