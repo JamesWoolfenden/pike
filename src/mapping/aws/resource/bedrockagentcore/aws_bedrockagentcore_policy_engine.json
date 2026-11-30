@@ -5,13 +5,15 @@
       "bedrock-agentcore:DeletePolicyEngine",
       "bedrock-agentcore:GetPolicyEngine",
       "bedrock-agentcore:ListTagsForResource",
-      "bedrock-agentcore:UpdatePolicyEngine",
-      "kms:CreateGrant",
-      "kms:Decrypt",
-      "kms:DescribeKey",
-      "kms:GenerateDataKey"
+      "bedrock-agentcore:UpdatePolicyEngine"
     ],
     "attributes": {
+      "encryption_key_arn": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey"
+      ],
       "tags": [
         "bedrock-agentcore:TagResource",
         "bedrock-agentcore:UntagResource"
@@ -19,16 +21,12 @@
     },
     "destroy": [
       "bedrock-agentcore:DeletePolicyEngine",
-      "bedrock-agentcore:GetPolicyEngine",
-      "kms:Decrypt",
-      "kms:GenerateDataKey"
+      "bedrock-agentcore:GetPolicyEngine"
     ],
     "modify": [
       "bedrock-agentcore:GetPolicyEngine",
       "bedrock-agentcore:ListTagsForResource",
-      "bedrock-agentcore:UpdatePolicyEngine",
-      "kms:Decrypt",
-      "kms:GenerateDataKey"
+      "bedrock-agentcore:UpdatePolicyEngine"
     ],
     "plan": []
   }

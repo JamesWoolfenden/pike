@@ -5,8 +5,7 @@
       "appsync:DeleteChannelNamespace",
       "appsync:GetChannelNamespace",
       "appsync:ListTagsForResource",
-      "appsync:UpdateChannelNamespace",
-      "s3:GetObject"
+      "appsync:UpdateChannelNamespace"
     ],
     "attributes": {
       "tags": [
@@ -19,8 +18,7 @@
     ],
     "modify": [
       "appsync:GetChannelNamespace",
-      "appsync:UpdateChannelNamespace",
-      "s3:GetObject"
+      "appsync:UpdateChannelNamespace"
     ],
     "plan": []
   }

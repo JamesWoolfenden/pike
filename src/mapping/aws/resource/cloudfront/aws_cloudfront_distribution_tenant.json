@@ -1,18 +1,22 @@
 [
   {
     "apply": [
-      "acm:DescribeCertificate",
-      "acm:RequestCertificate",
       "cloudfront:CreateDistributionTenant",
       "cloudfront:DeleteDistributionTenant",
       "cloudfront:GetDistributionTenant",
       "cloudfront:GetManagedCertificateDetails",
       "cloudfront:ListTagsForResource",
       "cloudfront:UpdateDistributionTenant",
-      "cloudfront:VerifyDnsConfiguration",
-      "wafv2:GetWebACL"
+      "cloudfront:VerifyDnsConfiguration"
     ],
     "attributes": {
+      "customizations": [
+        "wafv2:GetWebACL"
+      ],
+      "managed_certificate_request": [
+        "acm:DescribeCertificate",
+        "acm:RequestCertificate"
+      ],
       "tags": [
         "cloudfront:TagResource",
         "cloudfront:UntagResource"
@@ -21,18 +25,14 @@
     "destroy": [
       "cloudfront:DeleteDistributionTenant",
       "cloudfront:GetDistributionTenant",
-      "cloudfront:UpdateDistributionTenant",
-      "wafv2:GetWebACL"
+      "cloudfront:UpdateDistributionTenant"
     ],
     "modify": [
-      "acm:DescribeCertificate",
-      "acm:RequestCertificate",
       "cloudfront:GetDistributionTenant",
       "cloudfront:GetManagedCertificateDetails",
       "cloudfront:ListTagsForResource",
       "cloudfront:UpdateDistributionTenant",
-      "cloudfront:VerifyDnsConfiguration",
-      "wafv2:GetWebACL"
+      "cloudfront:VerifyDnsConfiguration"
     ],
     "plan": []
   }

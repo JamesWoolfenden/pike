@@ -1,10 +1,6 @@
 [
   {
     "apply": [
-      "ec2:CreateVpcEndpoint",
-      "ec2:DeleteVpcEndpoints",
-      "ec2:DescribeVpcEndpoints",
-      "ec2:ModifyVpcEndpoint",
       "iam:PassRole",
       "sso:CreateApplication",
       "sso:DeleteApplication",
@@ -30,20 +26,22 @@
       "transfer:UpdateWebAppCustomization"
     ],
     "attributes": {
+      "endpoint_details": [
+        "ec2:CreateVpcEndpoint",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:ModifyVpcEndpoint"
+      ],
       "tags": [
         "transfer:TagResource"
       ]
     },
     "destroy": [
-      "ec2:DeleteVpcEndpoints",
-      "ec2:DescribeVpcEndpoints",
       "sso:DeleteApplication",
       "sso:DescribeApplication",
       "transfer:DeleteWebApp"
     ],
     "modify": [
-      "ec2:DescribeVpcEndpoints",
-      "ec2:ModifyVpcEndpoint",
       "iam:PassRole",
       "sso:DescribeApplication",
       "sso:GetApplicationGrant",

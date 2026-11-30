@@ -9,9 +9,6 @@
       "events:PutTargets",
       "events:RemoveTargets",
       "iam:PassRole",
-      "kms:CreateGrant",
-      "kms:DescribeKey",
-      "kms:GenerateDataKeyWithoutPlaintext",
       "s3:GetBucketNotification",
       "s3:PutBucketNotification",
       "s3files:CreateFileSystem",
@@ -22,6 +19,11 @@
       "s3files:PutSynchronizationConfiguration"
     ],
     "attributes": {
+      "kms_key_id": [
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GenerateDataKeyWithoutPlaintext"
+      ],
       "tags": [
         "s3files:TagResource",
         "s3files:UntagResource"

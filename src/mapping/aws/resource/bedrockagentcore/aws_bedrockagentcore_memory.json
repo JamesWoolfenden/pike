@@ -6,17 +6,21 @@
       "bedrock-agentcore:GetMemory",
       "bedrock-agentcore:ListTagsForResource",
       "bedrock-agentcore:UpdateMemory",
-      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification",
-      "iam:PassRole",
-      "kms:CreateGrant",
-      "kms:Decrypt",
-      "kms:DescribeKey",
-      "kms:GenerateDataKey",
-      "kms:GenerateDataKeyWithoutPlaintext",
-      "kms:ReEncryptFrom",
-      "kms:ReEncryptTo"
+      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification"
     ],
     "attributes": {
+      "encryption_key_arn": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "memory_execution_role_arn": [
+        "iam:PassRole"
+      ],
       "tags": [
         "bedrock-agentcore:TagResource",
         "bedrock-agentcore:UntagResource"
@@ -24,23 +28,13 @@
     },
     "destroy": [
       "bedrock-agentcore:DeleteMemory",
-      "bedrock-agentcore:GetMemory",
-      "kms:Decrypt",
-      "kms:DescribeKey",
-      "kms:GenerateDataKey"
+      "bedrock-agentcore:GetMemory"
     ],
     "modify": [
       "bedrock-agentcore:GetMemory",
       "bedrock-agentcore:ListTagsForResource",
       "bedrock-agentcore:UpdateMemory",
-      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification",
-      "iam:PassRole",
-      "kms:Decrypt",
-      "kms:DescribeKey",
-      "kms:GenerateDataKey",
-      "kms:GenerateDataKeyWithoutPlaintext",
-      "kms:ReEncryptFrom",
-      "kms:ReEncryptTo"
+      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification"
     ],
     "plan": []
   }
