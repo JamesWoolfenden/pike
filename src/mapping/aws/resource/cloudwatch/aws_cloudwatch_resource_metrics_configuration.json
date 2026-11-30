@@ -1,0 +1,20 @@
+[
+  {
+    "apply": [
+      "cloudwatch:CreateResourceMetricsConfiguration",
+      "cloudwatch:DeleteResourceMetricsConfiguration",
+      "cloudwatch:GetResourceMetricsConfiguration",
+      "cloudwatch:UpdateResourceMetricsConfiguration"
+    ],
+    "attributes": {},
+    "destroy": [
+      "cloudwatch:DeleteResourceMetricsConfiguration",
+      "cloudwatch:GetResourceMetricsConfiguration"
+    ],
+    "modify": [
+      "cloudwatch:GetResourceMetricsConfiguration",
+      "cloudwatch:UpdateResourceMetricsConfiguration"
+    ],
+    "plan": []
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "apply": [
+      "bedrock-agentcore:CreateMemory",
+      "bedrock-agentcore:DeleteMemory",
+      "bedrock-agentcore:GetMemory",
+      "bedrock-agentcore:ListTagsForResource",
+      "bedrock-agentcore:UpdateMemory",
+      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification"
+    ],
+    "attributes": {
+      "encryption_key_arn": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "memory_execution_role_arn": [
+        "iam:PassRole"
+      ],
+      "tags": [
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:UntagResource"
+      ]
+    },
+    "destroy": [
+      "bedrock-agentcore:DeleteMemory",
+      "bedrock-agentcore:GetMemory"
+    ],
+    "modify": [
+      "bedrock-agentcore:GetMemory",
+      "bedrock-agentcore:ListTagsForResource",
+      "bedrock-agentcore:UpdateMemory",
+      "bedrock-agentcore:UpdateMemoryRecordExpirySpecification"
+    ],
+    "plan": []
+  }
+]

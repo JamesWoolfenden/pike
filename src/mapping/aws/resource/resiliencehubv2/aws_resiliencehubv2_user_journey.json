@@ -1,0 +1,19 @@
+[
+  {
+    "apply": [
+      "resiliencehub:CreateUserJourney",
+      "resiliencehub:DeleteUserJourney",
+      "resiliencehub:GetUserJourney",
+      "resiliencehub:UpdateUserJourney"
+    ],
+    "attributes": {},
+    "destroy": [
+      "resiliencehub:DeleteUserJourney"
+    ],
+    "modify": [
+      "resiliencehub:GetUserJourney",
+      "resiliencehub:UpdateUserJourney"
+    ],
+    "plan": []
+  }
+]

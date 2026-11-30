@@ -1,0 +1,28 @@
+[
+  {
+    "apply": [
+      "cloudfront:CreateConnectionGroup",
+      "cloudfront:DeleteConnectionGroup",
+      "cloudfront:GetConnectionGroup",
+      "cloudfront:ListTagsForResource",
+      "cloudfront:UpdateConnectionGroup"
+    ],
+    "attributes": {
+      "tags": [
+        "cloudfront:TagResource",
+        "cloudfront:UntagResource"
+      ]
+    },
+    "destroy": [
+      "cloudfront:DeleteConnectionGroup",
+      "cloudfront:GetConnectionGroup",
+      "cloudfront:UpdateConnectionGroup"
+    ],
+    "modify": [
+      "cloudfront:GetConnectionGroup",
+      "cloudfront:ListTagsForResource",
+      "cloudfront:UpdateConnectionGroup"
+    ],
+    "plan": []
+  }
+]

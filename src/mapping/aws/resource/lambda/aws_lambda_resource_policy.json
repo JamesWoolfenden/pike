@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "lambda:AddPermission",
+      "lambda:DeleteResourcePolicy",
+      "lambda:GetPolicy",
+      "lambda:GetResourcePolicy",
+      "lambda:PutResourcePolicy",
+      "lambda:RemovePermission"
+    ],
+    "attributes": {},
+    "destroy": [
+      "lambda:DeleteResourcePolicy",
+      "lambda:RemovePermission"
+    ],
+    "modify": [
+      "lambda:AddPermission",
+      "lambda:GetPolicy",
+      "lambda:GetResourcePolicy",
+      "lambda:PutResourcePolicy",
+      "lambda:RemovePermission"
+    ],
+    "plan": []
+  }
+]

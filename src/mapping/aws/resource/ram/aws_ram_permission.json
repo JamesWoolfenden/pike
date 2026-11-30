@@ -1,0 +1,29 @@
+[
+  {
+    "apply": [
+      "ram:CreatePermission",
+      "ram:CreatePermissionVersion",
+      "ram:DeletePermission",
+      "ram:DeletePermissionVersion",
+      "ram:GetPermission",
+      "ram:ListPermissionVersions"
+    ],
+    "attributes": {
+      "tags": [
+        "ram:TagResource",
+        "ram:UntagResource"
+      ]
+    },
+    "destroy": [
+      "ram:DeletePermission",
+      "ram:GetPermission"
+    ],
+    "modify": [
+      "ram:CreatePermissionVersion",
+      "ram:DeletePermissionVersion",
+      "ram:GetPermission",
+      "ram:ListPermissionVersions"
+    ],
+    "plan": []
+  }
+]

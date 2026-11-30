@@ -1,0 +1,39 @@
+[
+  {
+    "apply": [
+      "ec2:CreateVpcEndpoint",
+      "ec2:DeleteVpcEndpoints",
+      "ec2:DescribeAvailabilityZones",
+      "ec2:DescribeSecurityGroups",
+      "ec2:DescribeSubnets",
+      "ec2:DescribeVpcAttribute",
+      "ec2:DescribeVpcEndpoints",
+      "ec2:DescribeVpcs",
+      "ec2:ModifyVpcEndpoint",
+      "iam:CreateServiceLinkedRole",
+      "neptune-graph:CreatePrivateGraphEndpoint",
+      "neptune-graph:DeletePrivateGraphEndpoint",
+      "neptune-graph:GetPrivateGraphEndpoint",
+      "route53:AssociateVPCWithHostedZone",
+      "route53:DisassociateVPCFromHostedZone"
+    ],
+    "attributes": {},
+    "destroy": [
+      "ec2:DeleteVpcEndpoints",
+      "ec2:DescribeAvailabilityZones",
+      "ec2:DescribeSecurityGroups",
+      "ec2:DescribeSubnets",
+      "ec2:DescribeVpcAttribute",
+      "ec2:DescribeVpcEndpoints",
+      "ec2:DescribeVpcs",
+      "ec2:ModifyVpcEndpoint",
+      "neptune-graph:DeletePrivateGraphEndpoint",
+      "neptune-graph:GetPrivateGraphEndpoint",
+      "route53:DisassociateVPCFromHostedZone"
+    ],
+    "modify": [
+      "neptune-graph:GetPrivateGraphEndpoint"
+    ],
+    "plan": []
+  }
+]

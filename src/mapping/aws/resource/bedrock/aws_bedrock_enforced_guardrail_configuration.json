@@ -1,0 +1,18 @@
+[
+  {
+    "apply": [
+      "bedrock:DeleteEnforcedGuardrailConfiguration",
+      "bedrock:ListEnforcedGuardrailsConfiguration",
+      "bedrock:PutEnforcedGuardrailConfiguration"
+    ],
+    "attributes": {},
+    "destroy": [
+      "bedrock:DeleteEnforcedGuardrailConfiguration"
+    ],
+    "modify": [
+      "bedrock:ListEnforcedGuardrailsConfiguration",
+      "bedrock:PutEnforcedGuardrailConfiguration"
+    ],
+    "plan": []
+  }
+]

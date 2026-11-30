@@ -1,0 +1,20 @@
+[
+  {
+    "apply": [
+      "cloudwatch:GetOTelEnrichment",
+      "cloudwatch:StartOTelEnrichment",
+      "cloudwatch:StopOTelEnrichment",
+      "cloudwatch:UpdateOTelEnrichment"
+    ],
+    "attributes": {},
+    "destroy": [
+      "cloudwatch:GetOTelEnrichment",
+      "cloudwatch:StopOTelEnrichment"
+    ],
+    "modify": [
+      "cloudwatch:GetOTelEnrichment",
+      "cloudwatch:UpdateOTelEnrichment"
+    ],
+    "plan": []
+  }
+]

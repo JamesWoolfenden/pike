@@ -1,0 +1,28 @@
+[
+  {
+    "apply": [
+      "dms:CreateInstanceProfile",
+      "dms:DeleteInstanceProfile",
+      "dms:DescribeInstanceProfiles",
+      "dms:ListInstanceProfiles",
+      "dms:ListTagsForResource",
+      "dms:ModifyInstanceProfile",
+      "dms:UpdateInstanceProfile"
+    ],
+    "attributes": {
+      "tags": [
+        "dms:AddTagsToResource",
+        "dms:RemoveTagsFromResource"
+      ]
+    },
+    "destroy": [
+      "dms:DeleteInstanceProfile"
+    ],
+    "modify": [
+      "dms:ListTagsForResource",
+      "dms:ModifyInstanceProfile",
+      "dms:UpdateInstanceProfile"
+    ],
+    "plan": []
+  }
+]

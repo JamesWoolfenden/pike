@@ -1,0 +1,33 @@
+[
+  {
+    "apply": [
+      "bedrock:CreateDataAutomationLibrary",
+      "bedrock:DeleteDataAutomationLibrary",
+      "bedrock:GetDataAutomationLibrary",
+      "bedrock:ListTagsForResource",
+      "bedrock:UpdateDataAutomationLibrary"
+    ],
+    "attributes": {
+      "encryption_configuration": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey"
+      ],
+      "tags": [
+        "bedrock:TagResource",
+        "bedrock:UntagResource"
+      ]
+    },
+    "destroy": [
+      "bedrock:DeleteDataAutomationLibrary",
+      "bedrock:GetDataAutomationLibrary"
+    ],
+    "modify": [
+      "bedrock:GetDataAutomationLibrary",
+      "bedrock:ListTagsForResource",
+      "bedrock:UpdateDataAutomationLibrary"
+    ],
+    "plan": []
+  }
+]

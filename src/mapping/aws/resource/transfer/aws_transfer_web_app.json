@@ -1,0 +1,54 @@
+[
+  {
+    "apply": [
+      "iam:PassRole",
+      "sso:CreateApplication",
+      "sso:DeleteApplication",
+      "sso:DescribeApplication",
+      "sso:GetApplicationAccessScope",
+      "sso:GetApplicationAuthenticationMethod",
+      "sso:GetApplicationGrant",
+      "sso:ListApplicationAccessScopes",
+      "sso:ListApplicationAuthenticationMethods",
+      "sso:ListApplicationGrants",
+      "sso:ListApplications",
+      "sso:PutApplicationAccessScope",
+      "sso:PutApplicationAuthenticationMethod",
+      "sso:PutApplicationGrant",
+      "sso:UpdateApplication",
+      "transfer:CreateWebApp",
+      "transfer:DeleteWebApp",
+      "transfer:DescribeWebApp",
+      "transfer:UpdateWebApp"
+    ],
+    "attributes": {
+      "endpoint_details": [
+        "ec2:CreateVpcEndpoint",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:ModifyVpcEndpoint"
+      ],
+      "tags": [
+        "transfer:TagResource",
+        "transfer:UnTagResource"
+      ]
+    },
+    "destroy": [
+      "sso:DeleteApplication",
+      "sso:DescribeApplication",
+      "transfer:DeleteWebApp"
+    ],
+    "modify": [
+      "iam:PassRole",
+      "sso:DescribeApplication",
+      "sso:GetApplicationGrant",
+      "sso:ListApplicationGrants",
+      "sso:ListApplications",
+      "sso:PutApplicationGrant",
+      "sso:UpdateApplication",
+      "transfer:DescribeWebApp",
+      "transfer:UpdateWebApp"
+    ],
+    "plan": []
+  }
+]

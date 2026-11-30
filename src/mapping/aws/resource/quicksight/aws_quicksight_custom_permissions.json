@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "quicksight:CreateCustomPermissions",
+      "quicksight:DeleteCustomPermissions",
+      "quicksight:DescribeCustomPermissions",
+      "quicksight:ListTagsForResource",
+      "quicksight:UpdateCustomPermissions"
+    ],
+    "attributes": {
+      "tags": [
+        "quicksight:TagResource",
+        "quicksight:UntagResource"
+      ]
+    },
+    "destroy": [
+      "quicksight:DeleteCustomPermissions"
+    ],
+    "modify": [
+      "quicksight:ListTagsForResource",
+      "quicksight:UpdateCustomPermissions"
+    ],
+    "plan": []
+  }
+]

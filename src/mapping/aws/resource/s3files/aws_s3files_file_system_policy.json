@@ -1,0 +1,19 @@
+[
+  {
+    "apply": [
+      "s3files:DeleteFileSystemPolicy",
+      "s3files:GetFileSystemPolicy",
+      "s3files:PutFileSystemPolicy"
+    ],
+    "attributes": {},
+    "destroy": [
+      "s3files:DeleteFileSystemPolicy",
+      "s3files:GetFileSystemPolicy"
+    ],
+    "modify": [
+      "s3files:GetFileSystemPolicy",
+      "s3files:PutFileSystemPolicy"
+    ],
+    "plan": []
+  }
+]

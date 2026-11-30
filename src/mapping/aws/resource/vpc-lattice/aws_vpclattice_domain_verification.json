@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "vpc-lattice:DeleteDomainVerification",
+      "vpc-lattice:GetDomainVerification",
+      "vpc-lattice:ListTagsForResource",
+      "vpc-lattice:StartDomainVerification"
+    ],
+    "attributes": {
+      "tags": [
+        "vpc-lattice:TagResource",
+        "vpc-lattice:UntagResource"
+      ]
+    },
+    "destroy": [
+      "vpc-lattice:DeleteDomainVerification",
+      "vpc-lattice:GetDomainVerification"
+    ],
+    "modify": [
+      "vpc-lattice:GetDomainVerification",
+      "vpc-lattice:ListTagsForResource",
+      "vpc-lattice:StartDomainVerification"
+    ],
+    "plan": []
+  }
+]

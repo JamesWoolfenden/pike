@@ -1,0 +1,33 @@
+[
+  {
+    "apply": [
+      "iam:PassRole",
+      "s3:GetBucketNotification",
+      "s3:PutBucketNotification",
+      "s3files:CreateFileSystem",
+      "s3files:DeleteFileSystem",
+      "s3files:GetFileSystem",
+      "s3files:ListTagsForResource"
+    ],
+    "attributes": {
+      "kms_key_id": [
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GenerateDataKeyWithoutPlaintext"
+      ],
+      "tags": [
+        "s3files:TagResource",
+        "s3files:UntagResource"
+      ]
+    },
+    "destroy": [
+      "s3files:DeleteFileSystem",
+      "s3files:GetFileSystem"
+    ],
+    "modify": [
+      "s3files:GetFileSystem",
+      "s3files:ListTagsForResource"
+    ],
+    "plan": []
+  }
+]

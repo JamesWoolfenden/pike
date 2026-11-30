@@ -1,0 +1,33 @@
+[
+  {
+    "apply": [
+      "iam:CreateServiceLinkedRole",
+      "observabilityadmin:GetTelemetryEnrichmentStatus",
+      "observabilityadmin:StartTelemetryEnrichment",
+      "observabilityadmin:StopTelemetryEnrichment",
+      "resource-explorer-2:CreateIndex",
+      "resource-explorer-2:CreateManagedView",
+      "resource-explorer-2:CreateStreamingAccessForService",
+      "resource-explorer-2:DeleteStreamingAccessForService"
+    ],
+    "attributes": {},
+    "destroy": [
+      "observabilityadmin:GetTelemetryEnrichmentStatus",
+      "observabilityadmin:StopTelemetryEnrichment",
+      "resource-explorer-2:CreateIndex",
+      "resource-explorer-2:CreateManagedView",
+      "resource-explorer-2:CreateStreamingAccessForService",
+      "resource-explorer-2:DeleteStreamingAccessForService"
+    ],
+    "modify": [
+      "iam:CreateServiceLinkedRole",
+      "observabilityadmin:GetTelemetryEnrichmentStatus",
+      "observabilityadmin:StartTelemetryEnrichment",
+      "resource-explorer-2:CreateIndex",
+      "resource-explorer-2:CreateManagedView",
+      "resource-explorer-2:CreateStreamingAccessForService",
+      "resource-explorer-2:DeleteStreamingAccessForService"
+    ],
+    "plan": []
+  }
+]

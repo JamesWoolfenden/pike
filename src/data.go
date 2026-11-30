@@ -424,13 +424,48 @@ func GetBlockAttributes(attributes []string, block *hclsyntax.Block) []string {
 	return attributes
 }
 
+// extractLiteralString returns the value of a plain string literal (or a
+// template made only of literal parts). References and interpolations return
+// "", since they can never match a mapped value.
+func extractLiteralString(expr hclsyntax.Expression) string {
+	switch e := expr.(type) {
+	case *hclsyntax.LiteralValueExpr:
+		if e.Val.Type() == cty.String && e.Val.IsKnown() && !e.Val.IsNull() {
+			return e.Val.AsString()
+		}
+	case *hclsyntax.TemplateExpr:
+		var sb strings.Builder
+
+		for _, part := range e.Parts {
+			literal, ok := part.(*hclsyntax.LiteralValueExpr)
+			if !ok || literal.Val.Type() != cty.String || !literal.Val.IsKnown() || literal.Val.IsNull() {
+				return ""
+			}
+
+			sb.WriteString(literal.Val.AsString())
+		}
+
+		return sb.String()
+	}
+
+	return ""
+}
+
 // GetBlockAttributeValues walks a block, including nested blocks, collecting the
-// literal string-list values of its attributes, keyed by attribute name. This
+// literal string values of its attributes, keyed by attribute name. Lists
+// contribute each literal element; a scalar string contributes itself. This
 // backs permission lookups that depend on an attribute's value rather than just
-// its presence (e.g. azurerm_private_endpoint's subresource_names).
+// its presence (e.g. azurerm_private_endpoint's subresource_names, or
+// aws_pricingplanmanager_subscription's approval_mode).
 func GetBlockAttributeValues(values map[string][]string, block *hclsyntax.Block) map[string][]string {
 	for _, attribute := range block.Body.Attributes {
 		list := extractStringList(attribute.Expr)
+		if len(list) == 0 {
+			if s := extractLiteralString(attribute.Expr); s != "" {
+				list = []string{s}
+			}
+		}
+
 		if len(list) == 0 {
 			continue
 		}

@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "appsync:CreateChannelNamespace",
+      "appsync:DeleteChannelNamespace",
+      "appsync:GetChannelNamespace",
+      "appsync:ListTagsForResource",
+      "appsync:UpdateChannelNamespace"
+    ],
+    "attributes": {
+      "tags": [
+        "appsync:TagResource",
+        "appsync:UntagResource"
+      ]
+    },
+    "destroy": [
+      "appsync:DeleteChannelNamespace"
+    ],
+    "modify": [
+      "appsync:GetChannelNamespace",
+      "appsync:UpdateChannelNamespace"
+    ],
+    "plan": []
+  }
+]

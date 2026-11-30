@@ -1,0 +1,35 @@
+[
+  {
+    "apply": [
+      "resiliencehub:CreateSystem",
+      "resiliencehub:DeleteSystem",
+      "resiliencehub:GetSystem",
+      "resiliencehub:ListTagsForResource",
+      "resiliencehub:UpdateSystem"
+    ],
+    "attributes": {
+      "kms_key_id": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKey",
+        "kms:RetireGrant"
+      ],
+      "tags": [
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource"
+      ]
+    },
+    "destroy": [
+      "resiliencehub:DeleteSystem",
+      "resiliencehub:GetSystem"
+    ],
+    "modify": [
+      "resiliencehub:GetSystem",
+      "resiliencehub:ListTagsForResource",
+      "resiliencehub:UpdateSystem"
+    ],
+    "plan": []
+  }
+]

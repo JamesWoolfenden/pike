@@ -1,0 +1,25 @@
+[
+  {
+    "apply": [
+      "ec2:CreateNetworkInsightsAccessScope",
+      "ec2:DeleteNetworkInsightsAccessScope",
+      "ec2:DescribeNetworkInsightsAccessScopes",
+      "ec2:GetNetworkInsightsAccessScopeContent",
+      "tiros:CreateQuery"
+    ],
+    "attributes": {
+      "tags": [
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
+    },
+    "destroy": [
+      "ec2:DeleteNetworkInsightsAccessScope"
+    ],
+    "modify": [
+      "ec2:DescribeNetworkInsightsAccessScopes",
+      "ec2:GetNetworkInsightsAccessScopeContent"
+    ],
+    "plan": []
+  }
+]

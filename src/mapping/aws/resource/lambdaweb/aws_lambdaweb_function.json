@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "lambda:CreateWebFunction",
+      "lambda:DeleteWebFunction",
+      "lambda:GetWebFunction",
+      "lambda:ListTags"
+    ],
+    "attributes": {
+      "tags": [
+        "lambda:TagResource",
+        "lambda:UntagResource"
+      ]
+    },
+    "destroy": [
+      "lambda:DeleteWebFunction",
+      "lambda:GetWebFunction",
+      "lambda:ListTags"
+    ],
+    "modify": [
+      "lambda:GetWebFunction",
+      "lambda:ListTags"
+    ],
+    "plan": []
+  }
+]

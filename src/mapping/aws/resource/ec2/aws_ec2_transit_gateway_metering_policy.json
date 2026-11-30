@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "ec2:CreateTransitGatewayMeteringPolicy",
+      "ec2:DeleteTransitGatewayMeteringPolicy",
+      "ec2:DescribeTags",
+      "ec2:DescribeTransitGatewayMeteringPolicies",
+      "ec2:ModifyTransitGatewayMeteringPolicy"
+    ],
+    "attributes": {
+      "tags": [
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
+    },
+    "destroy": [
+      "ec2:DeleteTransitGatewayMeteringPolicy",
+      "ec2:DescribeTransitGatewayMeteringPolicies"
+    ],
+    "modify": [
+      "ec2:DescribeTransitGatewayMeteringPolicies",
+      "ec2:ModifyTransitGatewayMeteringPolicy"
+    ],
+    "plan": []
+  }
+]

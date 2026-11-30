@@ -1,0 +1,26 @@
+[
+  {
+    "apply": [
+      "securityhub:CreateAggregatorV2",
+      "securityhub:DeleteAggregatorV2",
+      "securityhub:GetAggregatorV2",
+      "securityhub:ListTagsForResource",
+      "securityhub:UpdateAggregatorV2"
+    ],
+    "attributes": {
+      "tags": [
+        "securityhub:TagResource",
+        "securityhub:UntagResource"
+      ]
+    },
+    "destroy": [
+      "securityhub:DeleteAggregatorV2"
+    ],
+    "modify": [
+      "securityhub:GetAggregatorV2",
+      "securityhub:ListTagsForResource",
+      "securityhub:UpdateAggregatorV2"
+    ],
+    "plan": []
+  }
+]

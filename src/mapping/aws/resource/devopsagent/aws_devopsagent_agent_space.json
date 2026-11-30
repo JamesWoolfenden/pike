@@ -1,0 +1,41 @@
+[
+  {
+    "apply": [
+      "aidevops:CreateAgentSpace",
+      "aidevops:DeleteAgentSpace",
+      "aidevops:GetAgentSpace",
+      "aidevops:ListTagsForResource",
+      "aidevops:UpdateAgentSpace",
+      "iam:CreateServiceLinkedRole"
+    ],
+    "attributes": {
+      "kms_key_arn": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKey",
+        "kms:GenerateDataKeyPair",
+        "kms:GenerateDataKeyPairWithoutPlaintext",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo",
+        "kms:RetireGrant"
+      ],
+      "tags": [
+        "aidevops:TagResource",
+        "aidevops:UntagResource"
+      ]
+    },
+    "destroy": [
+      "aidevops:DeleteAgentSpace",
+      "aidevops:GetAgentSpace"
+    ],
+    "modify": [
+      "aidevops:GetAgentSpace",
+      "aidevops:ListTagsForResource",
+      "aidevops:UpdateAgentSpace"
+    ],
+    "plan": []
+  }
+]

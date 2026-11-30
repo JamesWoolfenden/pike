@@ -1,0 +1,20 @@
+[
+  {
+    "apply": [
+      "bedrock-agentcore:CreateGatewayRule",
+      "bedrock-agentcore:DeleteGatewayRule",
+      "bedrock-agentcore:GetGatewayRule",
+      "bedrock-agentcore:UpdateGatewayRule"
+    ],
+    "attributes": {},
+    "destroy": [
+      "bedrock-agentcore:DeleteGatewayRule",
+      "bedrock-agentcore:GetGatewayRule"
+    ],
+    "modify": [
+      "bedrock-agentcore:GetGatewayRule",
+      "bedrock-agentcore:UpdateGatewayRule"
+    ],
+    "plan": []
+  }
+]

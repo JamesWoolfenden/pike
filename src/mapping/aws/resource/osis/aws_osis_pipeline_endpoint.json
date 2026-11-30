@@ -1,0 +1,17 @@
+[
+  {
+    "apply": [
+      "iam:CreateServiceLinkedRole",
+      "osis:CreatePipelineEndpoint",
+      "osis:DeletePipelineEndpoint",
+      "osis:ListPipelineEndpoints"
+    ],
+    "attributes": {},
+    "destroy": [
+      "osis:DeletePipelineEndpoint",
+      "osis:ListPipelineEndpoints"
+    ],
+    "modify": [],
+    "plan": []
+  }
+]

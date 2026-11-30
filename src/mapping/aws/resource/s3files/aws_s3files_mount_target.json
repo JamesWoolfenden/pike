@@ -1,0 +1,27 @@
+[
+  {
+    "apply": [
+      "ec2:CreateNetworkInterface",
+      "ec2:DeleteNetworkInterface",
+      "ec2:DescribeSubnets",
+      "ec2:ModifyNetworkInterfaceAttribute",
+      "s3files:CreateMountTarget",
+      "s3files:DeleteMountTarget",
+      "s3files:GetMountTarget",
+      "s3files:ListMountTargets",
+      "s3files:UpdateMountTarget"
+    ],
+    "attributes": {},
+    "destroy": [
+      "ec2:DeleteNetworkInterface",
+      "s3files:DeleteMountTarget",
+      "s3files:GetMountTarget"
+    ],
+    "modify": [
+      "ec2:ModifyNetworkInterfaceAttribute",
+      "s3files:GetMountTarget",
+      "s3files:UpdateMountTarget"
+    ],
+    "plan": []
+  }
+]
