@@ -3,25 +3,10 @@
     "apply": [
       "aidevops:CreateAgentSpace",
       "aidevops:DeleteAgentSpace",
-      "aidevops:DisableOperatorApp",
-      "aidevops:EnableOperatorApp",
       "aidevops:GetAgentSpace",
-      "aidevops:GetOperatorApp",
-      "aidevops:GetOperatorAppTeams",
       "aidevops:ListTagsForResource",
       "aidevops:UpdateAgentSpace",
-      "aidevops:UpdateOperatorAppIdpConfig",
-      "iam:CreateServiceLinkedRole",
-      "iam:PassRole",
-      "sso:CreateApplication",
-      "sso:DeleteApplication",
-      "sso:DeleteApplicationAccessScope",
-      "sso:DeleteApplicationAuthenticationMethod",
-      "sso:DeleteApplicationGrant",
-      "sso:PutApplicationAccessScope",
-      "sso:PutApplicationAssignmentConfiguration",
-      "sso:PutApplicationAuthenticationMethod",
-      "sso:PutApplicationGrant"
+      "iam:CreateServiceLinkedRole"
     ],
     "attributes": {
       "kms_key_arn": [
@@ -44,32 +29,12 @@
     },
     "destroy": [
       "aidevops:DeleteAgentSpace",
-      "aidevops:DisableOperatorApp",
-      "aidevops:GetAgentSpace",
-      "sso:DeleteApplication",
-      "sso:DeleteApplicationAccessScope",
-      "sso:DeleteApplicationAuthenticationMethod",
-      "sso:DeleteApplicationGrant"
+      "aidevops:GetAgentSpace"
     ],
     "modify": [
-      "aidevops:DisableOperatorApp",
-      "aidevops:EnableOperatorApp",
       "aidevops:GetAgentSpace",
-      "aidevops:GetOperatorApp",
-      "aidevops:GetOperatorAppTeams",
       "aidevops:ListTagsForResource",
-      "aidevops:UpdateAgentSpace",
-      "aidevops:UpdateOperatorAppIdpConfig",
-      "iam:PassRole",
-      "sso:CreateApplication",
-      "sso:DeleteApplication",
-      "sso:DeleteApplicationAccessScope",
-      "sso:DeleteApplicationAuthenticationMethod",
-      "sso:DeleteApplicationGrant",
-      "sso:PutApplicationAccessScope",
-      "sso:PutApplicationAssignmentConfiguration",
-      "sso:PutApplicationAuthenticationMethod",
-      "sso:PutApplicationGrant"
+      "aidevops:UpdateAgentSpace"
     ],
     "plan": []
   }
