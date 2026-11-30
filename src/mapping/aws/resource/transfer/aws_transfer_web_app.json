@@ -18,12 +18,8 @@
       "sso:UpdateApplication",
       "transfer:CreateWebApp",
       "transfer:DeleteWebApp",
-      "transfer:DeleteWebAppCustomization",
       "transfer:DescribeWebApp",
-      "transfer:DescribeWebAppCustomization",
-      "transfer:UnTagResource",
-      "transfer:UpdateWebApp",
-      "transfer:UpdateWebAppCustomization"
+      "transfer:UpdateWebApp"
     ],
     "attributes": {
       "endpoint_details": [
@@ -33,7 +29,8 @@
         "ec2:ModifyVpcEndpoint"
       ],
       "tags": [
-        "transfer:TagResource"
+        "transfer:TagResource",
+        "transfer:UnTagResource"
       ]
     },
     "destroy": [
@@ -49,12 +46,8 @@
       "sso:ListApplications",
       "sso:PutApplicationGrant",
       "sso:UpdateApplication",
-      "transfer:DeleteWebAppCustomization",
       "transfer:DescribeWebApp",
-      "transfer:DescribeWebAppCustomization",
-      "transfer:UnTagResource",
-      "transfer:UpdateWebApp",
-      "transfer:UpdateWebAppCustomization"
+      "transfer:UpdateWebApp"
     ],
     "plan": []
   }
