@@ -35,7 +35,7 @@ RUN CGO_ENABLED=0 go build \
 FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 # entrypoint.sh needs bash; terraform/tofu flows often want git + ca-certificates.
-RUN apk add --no-cache bash=5.3.9-r1 ca-certificates=20261020-r0 git=2.54.0-r0 \
+RUN apk add --no-cache bash=5.3.9-r1 ca-certificates=20261020-r0 git=2.54.1-r0 \
     && adduser -D -u 10001 -h /home/pike pike
 
 LABEL org.opencontainers.image.title="pike" \
