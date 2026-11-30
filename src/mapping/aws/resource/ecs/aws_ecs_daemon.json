@@ -7,8 +7,7 @@
       "ecs:DescribeDaemonDeployments",
       "ecs:ListDaemonDeployments",
       "ecs:ListTagsForResource",
-      "ecs:UpdateDaemon",
-      "iam:PassRole"
+      "ecs:UpdateDaemon"
     ],
     "attributes": {
       "tags": [
@@ -25,8 +24,7 @@
       "ecs:DescribeDaemonDeployments",
       "ecs:ListDaemonDeployments",
       "ecs:ListTagsForResource",
-      "ecs:UpdateDaemon",
-      "iam:PassRole"
+      "ecs:UpdateDaemon"
     ],
     "plan": []
   }

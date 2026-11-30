@@ -11,7 +11,6 @@
       "ec2:DescribeVpcs",
       "ec2:ModifyVpcEndpoint",
       "iam:CreateServiceLinkedRole",
-      "iam:PassRole",
       "neptune-graph:CreatePrivateGraphEndpoint",
       "neptune-graph:DeletePrivateGraphEndpoint",
       "neptune-graph:GetPrivateGraphEndpoint",
@@ -33,7 +32,6 @@
       "route53:DisassociateVPCFromHostedZone"
     ],
     "modify": [
-      "iam:PassRole",
       "neptune-graph:GetPrivateGraphEndpoint"
     ],
     "plan": []
