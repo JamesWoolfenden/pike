@@ -6,11 +6,7 @@
       "ram:DeletePermission",
       "ram:DeletePermissionVersion",
       "ram:GetPermission",
-      "ram:ListPermissionVersions",
-      "ram:ListReplacePermissionAssociationsWork",
-      "ram:ReplacePermissionAssociations",
-      "ram:SetDefaultPermissionVersion",
-      "ram:UpdatePermission"
+      "ram:ListPermissionVersions"
     ],
     "attributes": {
       "tags": [
@@ -20,17 +16,13 @@
     },
     "destroy": [
       "ram:DeletePermission",
-      "ram:DeletePermissionVersion"
+      "ram:GetPermission"
     ],
     "modify": [
       "ram:CreatePermissionVersion",
       "ram:DeletePermissionVersion",
       "ram:GetPermission",
-      "ram:ListPermissionVersions",
-      "ram:ListReplacePermissionAssociationsWork",
-      "ram:ReplacePermissionAssociations",
-      "ram:SetDefaultPermissionVersion",
-      "ram:UpdatePermission"
+      "ram:ListPermissionVersions"
     ],
     "plan": []
   }
