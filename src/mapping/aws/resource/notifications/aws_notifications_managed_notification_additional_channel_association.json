@@ -4,8 +4,7 @@
       "notifications:AssociateManagedNotificationAdditionalChannel",
       "notifications:DisassociateManagedNotificationAdditionalChannel",
       "notifications:ListManagedNotificationChannelAssociations",
-      "notifications:SubscribeSensitiveEvents",
-      "notifications:UpdateManagedNotificationChannelAssociation"
+      "notifications:SubscribeSensitiveEvents"
     ],
     "attributes": {},
     "destroy": [
@@ -13,9 +12,7 @@
       "notifications:ListManagedNotificationChannelAssociations"
     ],
     "modify": [
-      "notifications:ListManagedNotificationChannelAssociations",
-      "notifications:SubscribeSensitiveEvents",
-      "notifications:UpdateManagedNotificationChannelAssociation"
+      "notifications:ListManagedNotificationChannelAssociations"
     ],
     "plan": []
   }

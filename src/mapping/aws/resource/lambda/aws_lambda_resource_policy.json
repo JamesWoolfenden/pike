@@ -1,7 +1,6 @@
 [
   {
     "apply": [
-      "cloudformation:DescribeStacks",
       "lambda:AddPermission",
       "lambda:DeleteResourcePolicy",
       "lambda:GetPolicy",
@@ -11,12 +10,7 @@
     ],
     "attributes": {},
     "destroy": [
-      "cloudformation:DescribeStacks",
-      "lambda:AddPermission",
       "lambda:DeleteResourcePolicy",
-      "lambda:GetPolicy",
-      "lambda:GetResourcePolicy",
-      "lambda:PutResourcePolicy",
       "lambda:RemovePermission"
     ],
     "modify": [
