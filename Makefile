@@ -58,7 +58,15 @@ generate-docs:
 docs:
 
 
-release-check:
+# Dockerfile pins exact apk versions; Alpine drops old builds from its repo, so
+# check the pins are still installable before tagging (and update them here).
+apk-pins:
+	./scripts/apk-pins.sh --update
+
+apk-pins-check:
+	./scripts/apk-pins.sh
+
+release-check: apk-pins-check
 	goreleaser check
 	GITHUB_TOKEN= GITLAB_TOKEN= GITEA_TOKEN= goreleaser build --snapshot --clean
 
