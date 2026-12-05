@@ -2,12 +2,12 @@
 
 | Terraform  | Coverage % | Resources | Total Resources |
 |------------|------------|-----------|-----------------|
-| Resources  | 88.45      |  1562       |  1766            |
-| Datasource | 96.23      |   663       |   689             |
+| Resources  | 88.00      |  1562       |  1775            |
+| Datasource | 96.09      |   663       |   690             |
 
 ## Deprecated
 
-14 resources and 3 datasources are flagged as deprecated in provider schema v6.74.0. Users pinned to an older provider major may already be affected when they upgrade.
+14 resources and 3 datasources are flagged as deprecated in provider schema v6.75.0. Users pinned to an older provider major may already be affected when they upgrade.
 
 ### Deprecated Resources
 
@@ -90,6 +90,8 @@
 ./resource.ps1 aws_cognito_managed_login_branding
 ./resource.ps1 aws_config_connector
 ./resource.ps1 aws_connect_phone_number_contact_flow_association
+./resource.ps1 aws_continuum_collector
+./resource.ps1 aws_continuum_integration
 ./resource.ps1 aws_controltower_baseline
 ./resource.ps1 aws_datazone_policy_grant
 ./resource.ps1 aws_devicefarm_test_grid_project
@@ -114,6 +116,7 @@
 ./resource.ps1 aws_ecs_daemon_task_definition
 ./resource.ps1 aws_ecs_express_gateway_service
 ./resource.ps1 aws_eks_capability
+./resource.ps1 aws_eventbridgev2_event_bus
 ./resource.ps1 aws_fis_safety_lever_state
 ./resource.ps1 aws_fis_target_account_configuration
 ./resource.ps1 aws_fsx_s3_access_point_attachment
@@ -226,6 +229,7 @@
 ./resource.ps1 aws_ssoadmin_customer_managed_policy_attachments_exclusive
 ./resource.ps1 aws_ssoadmin_managed_policy_attachments_exclusive
 ./resource.ps1 aws_ssoadmin_region
+./resource.ps1 aws_timestreaminfluxdb_db_backup
 ./resource.ps1 aws_timestreaminfluxdb_db_cluster
 ./resource.ps1 aws_transfer_host_key
 ./resource.ps1 aws_transfer_web_app_customization
@@ -271,5 +275,6 @@
 ./resource.ps1 aws_s3_bucket_notification -type data
 ./resource.ps1 aws_s3_buckets -type data
 ./resource.ps1 aws_sagemaker_hub_content -type data
+./resource.ps1 aws_timestreaminfluxdb_db_backups -type data
 ./resource.ps1 aws_vpclattice_service_network_service_associations -type data
 ```

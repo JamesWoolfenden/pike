@@ -405,6 +405,8 @@
         "aws_connect_user_hierarchy_group",
         "aws_connect_user_hierarchy_structure",
         "aws_connect_vocabulary",
+        "aws_continuum_collector",
+        "aws_continuum_integration",
         "aws_controltower_baseline",
         "aws_controltower_control",
         "aws_controltower_landing_zone",
@@ -694,6 +696,7 @@
         "aws_emrcontainers_job_template",
         "aws_emrcontainers_virtual_cluster",
         "aws_emrserverless_application",
+        "aws_eventbridgev2_event_bus",
         "aws_evidently_feature",
         "aws_evidently_launch",
         "aws_evidently_project",
@@ -1606,6 +1609,7 @@
         "aws_synthetics_canary",
         "aws_synthetics_group",
         "aws_synthetics_group_association",
+        "aws_timestreaminfluxdb_db_backup",
         "aws_timestreaminfluxdb_db_cluster",
         "aws_timestreaminfluxdb_db_instance",
         "aws_timestreamquery_scheduled_query",
@@ -2413,6 +2417,7 @@
         "aws_subnets",
         "aws_synthetics_runtime_version",
         "aws_synthetics_runtime_versions",
+        "aws_timestreaminfluxdb_db_backups",
         "aws_timestreamwrite_database",
         "aws_timestreamwrite_table",
         "aws_transfer_connector",
@@ -2484,5 +2489,5 @@
         "aws_s3_bucket_object": "",
         "aws_s3_bucket_objects": ""
     },
-    "providerVersion": "6.74.0"
+    "providerVersion": "6.75.0"
 }

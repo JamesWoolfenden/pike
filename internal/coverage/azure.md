@@ -2,54 +2,54 @@
 
 | Terraform  | Coverage % | Resources | Total Resources |
 |------------|------------|-----------|-----------------|
-| Resources  | 95.60      |  1065       |  1114            |
-| Datasource | 97.74      |   389       |   398             |
+| Resources  | 95.52      |  1065       |  1115            |
+| Datasource | 97.49      |   389       |   399             |
 
 ## Deprecated
 
-30 resources and 2 datasources are flagged as deprecated in provider schema v5.15.0. Users pinned to an older provider major may already be affected when they upgrade.
+30 resources and 2 datasources are flagged as deprecated in provider schema v5.16.0. Users pinned to an older provider major may already be affected when they upgrade.
 
 ### Deprecated Resources
 
 | Resource | Note |
 |---|---|
 | azurerm_spring_cloud_accelerator | — |
-| azurerm_spring_cloud_active_deployment | — |
+| azurerm_spring_cloud_active_deployment | Manages an Active Azure Spring Cloud Deployment. |
 | azurerm_spring_cloud_api_portal | — |
-| azurerm_spring_cloud_api_portal_custom_domain | — |
-| azurerm_spring_cloud_app | — |
-| azurerm_spring_cloud_app_cosmosdb_association | — |
+| azurerm_spring_cloud_api_portal_custom_domain | Manages a Spring Cloud API Portal Domain. |
+| azurerm_spring_cloud_app | Manage an Azure Spring Cloud Application. |
+| azurerm_spring_cloud_app_cosmosdb_association | Associates a [Spring Cloud Application](spring_cloud_app.html) with a [CosmosDB Account](cosmosdb_account.html). |
 | azurerm_spring_cloud_app_dynamics_application_performance_monitoring | — |
-| azurerm_spring_cloud_app_mysql_association | — |
-| azurerm_spring_cloud_app_redis_association | — |
+| azurerm_spring_cloud_app_mysql_association | Associates a [Spring Cloud Application](spring_cloud_app.html) with a MySQL Database. |
+| azurerm_spring_cloud_app_redis_association | Associates a [Spring Cloud Application](spring_cloud_app.html) with a [Redis Cache](redis_cache.html). |
 | azurerm_spring_cloud_application_insights_application_performance_monitoring | — |
 | azurerm_spring_cloud_application_live_view | — |
-| azurerm_spring_cloud_build_deployment | — |
-| azurerm_spring_cloud_build_pack_binding | — |
-| azurerm_spring_cloud_builder | — |
-| azurerm_spring_cloud_certificate | — |
+| azurerm_spring_cloud_build_deployment | Manages a Spring Cloud Build Deployment. |
+| azurerm_spring_cloud_build_pack_binding | Manages a Spring Cloud Build Pack Binding. |
+| azurerm_spring_cloud_builder | Manages a Spring Cloud Builder. |
+| azurerm_spring_cloud_certificate | Manages an Azure Spring Cloud Certificate. |
 | azurerm_spring_cloud_configuration_service | — |
-| azurerm_spring_cloud_container_deployment | — |
-| azurerm_spring_cloud_custom_domain | — |
+| azurerm_spring_cloud_container_deployment | Manages a Spring Cloud Container Deployment. |
+| azurerm_spring_cloud_custom_domain | Manages an Azure Spring Cloud Custom Domain. |
 | azurerm_spring_cloud_customized_accelerator | — |
 | azurerm_spring_cloud_dev_tool_portal | — |
 | azurerm_spring_cloud_dynatrace_application_performance_monitoring | — |
 | azurerm_spring_cloud_elastic_application_performance_monitoring | — |
 | azurerm_spring_cloud_gateway | — |
-| azurerm_spring_cloud_gateway_custom_domain | — |
-| azurerm_spring_cloud_gateway_route_config | — |
-| azurerm_spring_cloud_java_deployment | — |
+| azurerm_spring_cloud_gateway_custom_domain | Manages a Spring Cloud Gateway Custom Domain. |
+| azurerm_spring_cloud_gateway_route_config | Manages a Spring Cloud Gateway Route Config. |
+| azurerm_spring_cloud_java_deployment | Manages an Azure Spring Cloud Deployment with a Java runtime. |
 | azurerm_spring_cloud_new_relic_application_performance_monitoring | — |
-| azurerm_spring_cloud_service | — |
-| azurerm_spring_cloud_storage | — |
-| azurerm_virtual_machine_scale_set | — |
+| azurerm_spring_cloud_service | Manages an Azure Spring Cloud Service. |
+| azurerm_spring_cloud_storage | Manages a Spring Cloud Storage. |
+| azurerm_virtual_machine_scale_set | Manages a Virtual Machine Scale Set. |
 
 ### Deprecated Data Sources
 
 | Data Source | Note |
 |---|---|
-| azurerm_spring_cloud_app | — |
-| azurerm_spring_cloud_service | — |
+| azurerm_spring_cloud_app | Use this data source to access information about an existing Spring Cloud Application. |
+| azurerm_spring_cloud_service | Use this data source to access information about an existing Spring Cloud Service. |
 
 ```shell
 ./resource.ps1 azurerm_app_service_certificate_binding
@@ -82,6 +82,7 @@
 ./resource.ps1 azurerm_kubernetes_automatic_cluster
 ./resource.ps1 azurerm_log_analytics_workspace_table
 ./resource.ps1 azurerm_log_analytics_workspace_table_microsoft
+./resource.ps1 azurerm_machine_learning_registry
 ./resource.ps1 azurerm_management_group_subscription_association
 ./resource.ps1 azurerm_netapp_volume_bucket
 ./resource.ps1 azurerm_netapp_volume_bucket_with_server
@@ -104,6 +105,7 @@
 ./resource.ps1 azurerm_cdn_frontdoor_batch_rule_set -type data
 ./resource.ps1 azurerm_cdn_frontdoor_security_policy -type data
 ./resource.ps1 azurerm_kubernetes_automatic_cluster -type data
+./resource.ps1 azurerm_machine_learning_registry -type data
 ./resource.ps1 azurerm_netapp_volume_bucket -type data
 ./resource.ps1 azurerm_netapp_volume_bucket_with_server -type data
 ./resource.ps1 azurerm_oracle_autonomous_database_cross_region_disaster_recovery -type data
