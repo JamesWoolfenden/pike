@@ -4,7 +4,8 @@ on:
       - master
 
 name: CI
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   test:
