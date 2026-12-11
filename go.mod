@@ -1,6 +1,6 @@
 module github.com/jameswoolfenden/pike
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/JamesWoolfenden/arn v0.2.6
