@@ -101,6 +101,112 @@ func findEscalationCombos(bag Sorted) [][]string {
 	return found
 }
 
+// instanceIdentityGCP lists GCP permissions that let the holder run code on a
+// VM as root, and therefore as the instance's attached service account, via
+// the Guest Agent or OSConfig agent. This is deliberately a separate class from
+// escalationGCP: ordinary compute resources (google_compute_instance, project
+// metadata) emit these permissions, so they only warn and never fail --strict.
+// Severity depends on how privileged the instance's service account is.
+var instanceIdentityGCP = map[string]bool{
+	"compute.instances.setMetadata":              true,
+	"compute.projects.setCommonInstanceMetadata": true,
+	"osconfig.osPolicyAssignments.create":        true,
+	"osconfig.osPolicyAssignments.update":        true,
+	"osconfig.patchJobs.exec":                    true,
+}
+
+// instanceIdentityAWS lists AWS permissions that let the holder run code on an
+// instance as root, and therefore as its instance profile role, via the SSM
+// Agent or user data. Warn-only, for the same reason as instanceIdentityGCP.
+var instanceIdentityAWS = map[string]bool{
+	"ssm:SendCommand":              true,
+	"ssm:StartSession":             true,
+	"ssm:CreateAssociation":        true,
+	"ssm:UpdateAssociation":        true,
+	"ssm:StartAutomationExecution": true,
+	"ec2:ModifyInstanceAttribute":  true,
+}
+
+// instanceIdentityComboAWS lists AWS combinations that together run a custom
+// document fleet-wide as the instances' roles.
+var instanceIdentityComboAWS = [][]string{
+	{"ssm:CreateAssociation", "ssm:CreateDocument"},
+}
+
+// instanceIdentitySet groups instance-identity permissions found per provider.
+type instanceIdentitySet struct {
+	AWS    []string
+	GCP    []string
+	Combos [][]string
+}
+
+func (i instanceIdentitySet) empty() bool {
+	return len(i.AWS) == 0 && len(i.GCP) == 0 && len(i.Combos) == 0
+}
+
+// findInstanceIdentity returns the instance-identity permissions and combos
+// present in bag.
+func findInstanceIdentity(bag Sorted) instanceIdentitySet {
+	var found instanceIdentitySet
+
+	have := Unique(bag.AWS)
+
+	for _, p := range have {
+		if instanceIdentityAWS[p] {
+			found.AWS = append(found.AWS, p)
+		}
+	}
+
+	for _, p := range Unique(bag.GCP) {
+		if instanceIdentityGCP[p] {
+			found.GCP = append(found.GCP, p)
+		}
+	}
+
+	for _, combo := range instanceIdentityComboAWS {
+		allPresent := true
+
+		for _, p := range combo {
+			if !Contains(have, p) {
+				allPresent = false
+
+				break
+			}
+		}
+
+		if allPresent {
+			found.Combos = append(found.Combos, combo)
+		}
+	}
+
+	return found
+}
+
+// warnInstanceIdentity prints a softer note than WarnEscalation: these
+// permissions are not owner-equivalent by themselves.
+func warnInstanceIdentity(found instanceIdentitySet) {
+	if found.empty() {
+		return
+	}
+
+	fmt.Fprintln(os.Stderr, "NOTE: permissions that run code as the instance's identity detected (SSM Agent / Guest Agent / OSConfig).")
+	fmt.Fprintln(os.Stderr, "      Holders get root on VMs and so act as the attached role or service account;")
+	fmt.Fprintln(os.Stderr, "      scoping by SSM document or metadata key does not reliably prevent this.")
+	fmt.Fprintln(os.Stderr, "      Only owner-equivalent if that identity is privileged. Not enforced by --strict.")
+
+	if len(found.AWS) > 0 {
+		fmt.Fprintf(os.Stderr, "    aws:   %s\n", strings.Join(found.AWS, ", "))
+	}
+
+	if len(found.GCP) > 0 {
+		fmt.Fprintf(os.Stderr, "    gcp:   %s\n", strings.Join(found.GCP, ", "))
+	}
+
+	for _, combo := range found.Combos {
+		fmt.Fprintf(os.Stderr, "    aws:   %s (combination)\n", strings.Join(combo, " + "))
+	}
+}
+
 // escalationSet groups escalation-class permissions found per provider.
 type escalationSet struct {
 	AWS   []string
@@ -140,6 +246,8 @@ func findEscalation(bag Sorted) escalationSet {
 func WarnEscalation(bag Sorted) {
 	found := findEscalation(bag)
 	combos := findEscalationCombos(bag)
+
+	defer warnInstanceIdentity(findInstanceIdentity(bag))
 
 	if found.empty() && len(combos) == 0 {
 		return

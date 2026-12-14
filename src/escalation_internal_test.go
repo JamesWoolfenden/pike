@@ -100,3 +100,53 @@ func TestEscalationAWSServiceWildcards_DerivedFromEscalationAWS(t *testing.T) {
 		t.Error(`escalationAWSServiceWildcards["s3:*"] = true, want false (s3 has no escalation-class actions)`)
 	}
 }
+
+func TestFindInstanceIdentity(t *testing.T) {
+	t.Parallel()
+
+	got := findInstanceIdentity(Sorted{
+		AWS: []string{"ssm:SendCommand", "ssm:CreateAssociation", "ssm:CreateDocument", "s3:GetObject"},
+		GCP: []string{"compute.instances.setMetadata", "storage.objects.get"},
+	})
+
+	if len(got.AWS) != 2 {
+		t.Errorf("AWS = %v, want ssm:SendCommand and ssm:CreateAssociation", got.AWS)
+	}
+
+	if len(got.GCP) != 1 || got.GCP[0] != "compute.instances.setMetadata" {
+		t.Errorf("GCP = %v, want [compute.instances.setMetadata]", got.GCP)
+	}
+
+	if len(got.Combos) != 1 {
+		t.Errorf("Combos = %v, want one (CreateAssociation + CreateDocument)", got.Combos)
+	}
+
+	if !findInstanceIdentity(Sorted{AWS: []string{"s3:GetObject"}}).empty() {
+		t.Error("unrelated permissions should yield an empty set")
+	}
+}
+
+// Instance-identity permissions are warn-only: they must never be classed as
+// owner-equivalent, or ordinary VM deploys would fail --strict.
+func TestInstanceIdentity_NotOwnerEquivalent(t *testing.T) {
+	t.Parallel()
+
+	bag := Sorted{
+		AWS: []string{"ssm:SendCommand", "ec2:ModifyInstanceAttribute", "ssm:CreateAssociation", "ssm:CreateDocument"},
+		GCP: []string{"compute.instances.setMetadata", "osconfig.patchJobs.exec"},
+	}
+
+	if !findEscalation(bag).empty() {
+		t.Errorf("findEscalation(%v) = %v, want empty", bag, findEscalation(bag))
+	}
+
+	if len(findEscalationCombos(bag)) != 0 {
+		t.Error("instance-identity combo leaked into escalationComboAWS")
+	}
+
+	for _, svc := range []string{"ssm:*", "ec2:*"} {
+		if escalationAWSServiceWildcards[svc] {
+			t.Errorf("escalationAWSServiceWildcards[%q] = true, want false", svc)
+		}
+	}
+}
