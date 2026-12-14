@@ -2,7 +2,7 @@
 # yamllint disable rule:line-length
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0 # v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
     hooks:
       - id: check-json
       - id: check-merge-conflict
@@ -16,50 +16,66 @@ repos:
           - --autofix
       - id: detect-private-key
   - repo: https://github.com/Lucas-C/pre-commit-hooks
-    rev: v1.5.6 # v1.5.6
+    rev: ad1b27d73581aa16cca06fc4a0761fc563ffe8e8 # v1.5.6
     hooks:
       - id: forbid-tabs
         exclude_types: [ python, javascript, dtd, markdown, makefile, xml , powershell]
         exclude: binary|\.bin$|rego|\.rego$|go|\.go$
   - repo: https://github.com/jameswoolfenden/pre-commit-shell
-    rev: 0.0.2 # v1.0.6
+    rev: cb16822cc2c347707ea076fd4ede0d483fbbab47 # v1.0.7
     hooks:
       - id: shell-lint
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.49.0 # v0.48.0
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # v0.50.1
     hooks:
       - id: markdownlint
         exclude: src/testdata|testdata
   - repo: https://github.com/jameswoolfenden/pre-commit
-    rev: v0.1.62 # v0.1.53
+    rev: c5bdf92051a9e574d62152d81a3bd98a71816dd3 # v0.1.62
     hooks:
       - id: terraform-fmt
   - repo: https://github.com/gruntwork-io/pre-commit
-    rev: v0.1.30 # v0.1.30
+    rev: 40f924cd642f5dc98d12bd97b07f3752223553da # v0.1.30
     hooks:
       - id: gofmt
       - id: goimports
         exclude: parse/terraform-provider-*
   - repo: https://github.com/syntaqx/git-hooks
-    rev: v0.0.18 # v0.0.18
+    rev: a3b888f92cd5b40b270c9a9752181fdc1717cbe5 # v0.0.18
     hooks:
       - id: go-test
         args: [ "./..." ]
       - id: go-mod-tidy
       - id: go-generate
   - repo: https://github.com/jameswoolfenden/ghat
-    rev: v0.1.46 # v0.1.31
+    rev: 1c452cbb3272b85ea33c9990e6708305ccaf9d38 # v0.1.64
     hooks:
       - id: ghat-go
         name: ghat
         description: upgrade action dependencies
         language: golang
-        entry: ghat swot -d . --continue-on-error true --stable 14
+        entry: ghat swot -d . --continue-on-error --stable 14
         always_run: true
         pass_filenames: false
         types: [ yaml ]
   - repo: https://github.com/dnephin/pre-commit-golang
-    rev: v0.5.1 # v0.5.1
+    rev: fb24a639f7c938759fe56eeebbb7713b69d60494 # v0.5.1
     hooks:
       - id: validate-toml
       - id: no-go-testing
+  - repo: local
+    hooks:
+      - id: ghat-check
+        name: ghat check
+        description: verify every dependency pin (GHA, pre-commit, Dockerfile)
+        language: system
+        entry: ghat check -d .
+        always_run: true
+        pass_filenames: false
+      - id: holden-scan
+        name: holden scan
+        description: local only, holden is not run in CI
+        language: system
+        entry: holden scan . --no-banner --concise
+        always_run: true
+        pass_filenames: false

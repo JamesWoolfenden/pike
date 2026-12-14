@@ -8,6 +8,13 @@ schemes:
   - https
 produces:
   - application/json
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: x-api-key
+    in: header
+security:
+  - api_key: []
 #prefix after the static gateway URL. It tells the Gateway which function to call
 paths:
   /hello:

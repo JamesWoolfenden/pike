@@ -6,6 +6,8 @@ on:
       - v*
 permissions:
   contents: read
+cache-mode: none
+
 jobs:
   goreleaser:
     env:
@@ -38,7 +40,7 @@ jobs:
 # holden:ignore:HLD_CI_013
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
-          version: "~> v2"
+          version: "v2.20.6"
           args: release --clean
         env:
           GOTOOLCHAIN: auto

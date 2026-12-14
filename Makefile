@@ -84,7 +84,7 @@ update:
 	go get -u
 	go mod tidy
 	pre-commit autoupdate
-	ghat swot -d . true --stable 14
+	ghat swot -d . --continue-on-error --stable 14
 
 gci:
 	gci -w .
