@@ -678,10 +678,104 @@ func runAWSPolicyRules(block *hclsyntax.Block, doc *awsPolicyDoc) []Finding {
 				"allow-except statements are easy to over-grant as new actions are added"))
 		}
 
+		for _, a := range s.Action {
+			if isInstanceIdentityAction(a) && instancesUnscoped(s.Resource) && !s.hasInstanceScopingCondition() {
+				msg := fmt.Sprintf("%s allows %s on every instance: holders run code as root, and so as the instance's role", ref, a)
+				if hasSSMDocumentResource(s.Resource) {
+					msg += "; restricting the SSM document does not limit which instances or what runs"
+				}
+				out = append(out, finding(block, "AWS011", SevMedium, msg,
+					"restrict Resource to specific instance ARNs or add a resource-tag condition (ssm:resourceTag/..., aws:ResourceTag/...)"))
+			}
+		}
+
 		if isWildcardResource(s.Resource) && hasResourceScopableAction(s.Action) {
 			out = append(out, finding(block, "AWS003", SevMedium,
 				fmt.Sprintf("%s uses Resource \"*\" with resource-scopable actions", ref),
 				"restrict Resource to specific ARNs where the service supports it"))
+		}
+	}
+	out = append(out, runAWSInstanceIdentityCombos(block, doc)...)
+	return out
+}
+
+// instanceScopingConditionKeys narrow which instances an instance-identity
+// action (SSM SendCommand, StartSession, ...) can reach.
+var instanceScopingConditionKeys = []string{
+	"ssm:resourcetag",
+	"ec2:resourcetag",
+	"aws:resourcetag",
+	"ec2:instanceid",
+}
+
+// hasInstanceScopingCondition reports whether the statement limits which
+// instances it applies to by tag or instance id.
+func (s awsStmt) hasInstanceScopingCondition() bool {
+	return slices.ContainsFunc(s.ConditionKeys, func(key string) bool {
+		lk := strings.ToLower(key)
+		for _, k := range instanceScopingConditionKeys {
+			if lk == k || strings.HasPrefix(lk, k+"/") {
+				return true
+			}
+		}
+		return false
+	})
+}
+
+// isInstanceIdentityAction reports whether a runs code on an instance as its
+// role (instanceIdentityAWS in escalation.go), directly or through an ssm:*
+// service wildcard.
+func isInstanceIdentityAction(a string) bool {
+	return instanceIdentityAWS[a] || strings.EqualFold(a, "ssm:*")
+}
+
+// instancesUnscoped reports whether the resources reach every instance:
+// Resource "*", or an instance/* or managed-instance/* ARN pattern.
+func instancesUnscoped(resources []string) bool {
+	for _, r := range resources {
+		if r == "*" || strings.HasSuffix(r, ":instance/*") || strings.HasSuffix(r, ":managed-instance/*") {
+			return true
+		}
+	}
+	return false
+}
+
+// hasSSMDocumentResource reports whether a statement names SSM documents,
+// which the talk "Living Off the Agent" (Black Hat Europe 2026) says is not a
+// boundary: a document such as AWS-RunShellScript runs whatever it is given.
+func hasSSMDocumentResource(resources []string) bool {
+	for _, r := range resources {
+		if strings.Contains(r, ":document/") {
+			return true
+		}
+	}
+	return false
+}
+
+// runAWSInstanceIdentityCombos reports permission pairs that together run a
+// custom document fleet-wide as the instances' roles
+// (instanceIdentityComboAWS in escalation.go), across all of a policy's Allow
+// statements.
+func runAWSInstanceIdentityCombos(block *hclsyntax.Block, doc *awsPolicyDoc) []Finding {
+	var allowed []string
+	for _, s := range doc.Statement {
+		if strings.EqualFold(s.Effect, "Allow") {
+			allowed = append(allowed, s.Action...)
+		}
+	}
+	var out []Finding
+	for _, combo := range instanceIdentityComboAWS {
+		all := true
+		for _, p := range combo {
+			if !slices.Contains(allowed, p) && !slices.Contains(allowed, "ssm:*") {
+				all = false
+				break
+			}
+		}
+		if all {
+			out = append(out, finding(block, "AWS011", SevMedium,
+				fmt.Sprintf("allows %s together: holders can run a custom document on every matching instance as its role", strings.Join(combo, " + ")),
+				"split these permissions across separate principals, or scope associations by tag condition"))
 		}
 	}
 	return out
