@@ -272,3 +272,33 @@ func TestParseSeverity(t *testing.T) {
 		}
 	}
 }
+
+func TestAudit_AWSInstanceIdentity(t *testing.T) {
+	t.Parallel()
+	findings, err := collectAuditFindings("testdata/audit/aws_instance")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string][]string{}
+	for _, f := range findings {
+		if f.RuleID == "AWS011" {
+			got[f.Resource] = append(got[f.Resource], f.Message)
+		}
+	}
+	for _, res := range []string{"aws_iam_policy.ssm_all", "aws_iam_policy.document_only", "aws_iam_policy.association_combo"} {
+		if len(got[res]) == 0 {
+			t.Errorf("AWS011 did not fire on %s", res)
+		}
+	}
+	for _, res := range []string{"aws_iam_policy.tag_scoped", "aws_iam_policy.specific_instance"} {
+		if len(got[res]) != 0 {
+			t.Errorf("AWS011 fired on %s: %v", res, got[res])
+		}
+	}
+	if msgs := got["aws_iam_policy.document_only"]; len(msgs) == 0 || !strings.Contains(msgs[0], "restricting the SSM document does not limit") {
+		t.Errorf("document_only should note the document restriction: %v", msgs)
+	}
+	if msgs := got["aws_iam_policy.association_combo"]; len(msgs) == 0 || !strings.Contains(msgs[0], "ssm:CreateAssociation + ssm:CreateDocument") {
+		t.Errorf("association_combo should name the combination: %v", msgs)
+	}
+}
