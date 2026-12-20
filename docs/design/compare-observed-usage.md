@@ -1,7 +1,9 @@
 # Design: observed usage as a third input to `pike compare` (#226)
 
-Status: draft, not scheduled. Revisit once the Black Hat Europe 2026 recording
-(Niu et al., "Too Many Findings, Not Enough Meaning") is out on 17 Dec.
+Status: first slice implemented (`src/observed.go`): `--observed`, `--observed-window`,
+`--observed-file`, using `GenerateServiceLastAccessedDetails` at action level, falling back to
+service level. Access Analyzer and open questions 3-4 below are still open. The talk
+(Niu et al., "Too Many Findings, Not Enough Meaning") has no public slides or abstract found yet.
 
 ## Problem
 

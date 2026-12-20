@@ -48,6 +48,12 @@ func (e *invalidCloudError) Error() string {
 // cloud credentials. writeBaseline, when non-empty, writes the freshly
 // generated IaC policy to that path, to seed or refresh such a snapshot.
 func Compare(directory string, arn string, init bool, strict bool, targetFile string, writeBaseline string) (bool, error) {
+	return CompareObserved(directory, arn, init, strict, targetFile, writeBaseline, ObservedOptions{})
+}
+
+// CompareObserved is Compare plus optional observed-usage advice (AWS only).
+// Observed usage never changes the returned result.
+func CompareObserved(directory string, arn string, init bool, strict bool, targetFile string, writeBaseline string, observed ObservedOptions) (bool, error) {
 	var result bool
 
 	result, err := inputValidationCompare(directory, arn)
@@ -58,8 +64,12 @@ func Compare(directory string, arn string, init bool, strict bool, targetFile st
 
 	switch getCloudFromRole(arn) {
 	case provider.AWS:
-		result, err = compareAWSRole(directory, arn, init, strict, targetFile, writeBaseline)
+		result, err = compareAWSRoleObserved(directory, arn, init, strict, targetFile, writeBaseline, observed)
 	case provider.GCP:
+		if observed.Enabled() {
+			return false, errors.New("observed usage is only supported for AWS")
+		}
+
 		result, err = compareGCPRole(directory, arn, init, strict, targetFile, writeBaseline)
 	default:
 		err = &invalidCloudError{arn}
@@ -275,6 +285,10 @@ func isGCPAPIEnabled(projectID string, want string) (bool, error) {
 }
 
 func compareAWSRole(directory string, arn string, init bool, strict bool, targetFile string, writeBaseline string) (bool, error) {
+	return compareAWSRoleObserved(directory, arn, init, strict, targetFile, writeBaseline, ObservedOptions{})
+}
+
+func compareAWSRoleObserved(directory string, arn string, init bool, strict bool, targetFile string, writeBaseline string, observed ObservedOptions) (bool, error) {
 	iacBag, err := MakePermissionBag(directory, nil, init, "", false)
 	if err != nil {
 		return false, &getIAMVersionError{err}
@@ -343,11 +357,67 @@ func compareAWSRole(directory string, arn string, init bool, strict bool, target
 		return same, err
 	}
 
+	if observed.Enabled() {
+		if err := reportObserved(iacBag, policy, arn, observed); err != nil {
+			return same, err
+		}
+	}
+
 	if strict && (!findEscalation(iacBag).empty() || len(findEscalationCombos(iacBag)) > 0) {
 		return false, &escalationClassError{findEscalation(iacBag)}
 	}
 
 	return same, nil
+}
+
+// reportObserved prints the required/granted/observed split. Advice only.
+func reportObserved(iacBag Sorted, policy string, arn string, observed ObservedOptions) error {
+	window := observed.Window
+	if window == 0 {
+		window = DefaultObservedWindow
+	}
+
+	granted, err := grantedActions(policy)
+	if err != nil {
+		return err
+	}
+
+	var used ObservedUsage
+
+	if observed.File != "" {
+		used, err = ReadObservedFile(observed.File)
+		if err != nil {
+			return err
+		}
+	} else {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+
+		defer cancel()
+
+		cfg, err := config.LoadDefaultConfig(ctx)
+		if err != nil {
+			return &awsConfigError{err}
+		}
+
+		var roles []string
+
+		used, roles, err = FetchObservedUsage(ctx, iam.NewFromConfig(cfg), arn, window, lastAccessedPollInterval)
+		if err != nil {
+			return err
+		}
+
+		if len(roles) > 1 {
+			fmt.Printf("NOTE: policy is attached to %d roles (%s); usage shown is the union.\n", len(roles), strings.Join(roles, ", "))
+		}
+	}
+
+	if len(used.Services) > 0 {
+		fmt.Println("NOTE: some services only have service-level usage data; they are reported at that granularity.")
+	}
+
+	PrintObservedReport(ClassifyObserved(iacBag.AWS, granted, used), window)
+
+	return nil
 }
 
 func inputValidationCompare(directory string, arn string) (bool, error) {

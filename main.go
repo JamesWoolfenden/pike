@@ -40,6 +40,9 @@ func main() {
 		policyName         string
 		targetFile         string
 		writeBaseline      string
+		observed           bool
+		observedFile       string
+		observedWindow     string
 		noLint             bool
 	)
 
@@ -370,9 +373,31 @@ func main() {
 						Usage:       "Write the freshly generated IaC policy to this path, to seed or refresh a --target-file baseline",
 						Destination: &writeBaseline,
 					},
+					&cli.BoolFlag{
+						Name:        "observed",
+						Usage:       "AWS only: also report what the role(s) actually used (IAM last-accessed data) as review advice; never changes the result",
+						Destination: &observed,
+					},
+					&cli.StringFlag{
+						Name:        "observed-window",
+						Usage:       "How far back usage counts as observed, e.g. 30d, 8w",
+						Value:       "30d",
+						Destination: &observedWindow,
+					},
+					&cli.StringFlag{
+						Name:        "observed-file",
+						Usage:       "Read observed usage from this JSON export instead of calling AWS",
+						Destination: &observedFile,
+					},
 				},
 				Action: func(*cli.Context) error {
-					theSame, err := pike.Compare(directory, arn, init, strict, targetFile, writeBaseline)
+					window, err := pike.ParseObservedWindow(observedWindow)
+					if err != nil {
+						return err
+					}
+
+					theSame, err := pike.CompareObserved(directory, arn, init, strict, targetFile, writeBaseline,
+						pike.ObservedOptions{Live: observed, File: observedFile, Window: window})
 					if err != nil {
 						return err
 					}

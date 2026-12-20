@@ -451,6 +451,7 @@ This outputs three Terraform roles:
 - `terraform_pike_plan` — read-only permissions for `terraform plan`
 
 Grant the delete role only to:
+
 - Break-glass principals requiring approval workflows
 - Decommissioning pipelines with manual gates
 - Disaster recovery automation with audit logging
@@ -708,6 +709,19 @@ pike compare -d ./terraform -a arn:aws:iam::680235478471:policy/terraform_pike -
 # Every CI run after that: no credentials needed.
 pike compare -d ./terraform -a arn:aws:iam::680235478471:policy/terraform_pike --target-file ./policy-baseline.json
 ```
+
+### Observed usage (AWS)
+
+`--observed` adds a second view: what the role(s) the policy is attached to actually used. After the normal diff it prints which permissions are required but not granted, granted but neither required nor observed (review candidates), and used but not explained by the IaC (drift; escalation-class items are called out). It is advice only and never changes the exit code.
+
+```bash
+pike compare -d ./terraform -a arn:aws:iam::680235478471:policy/terraform_pike --observed --observed-window 30d
+
+# Credential-less: a saved export, {"actions":["s3:GetObject"],"services":["sqs"]}
+pike compare -d ./terraform -a arn:aws:iam::680235478471:policy/terraform_pike --target-file ./policy-baseline.json --observed-file ./usage.json
+```
+
+The live source is IAM last-accessed data (action level where AWS tracks it, service level otherwise; it needs `iam:ListEntitiesForPolicy`, `iam:GenerateServiceLastAccessedDetails` and `iam:GetServiceLastAccessedDetails`, and a customer-managed policy attached to at least one role). "Not observed" is not "unused": rarely run jobs will show as candidates. When the policy is attached to several roles, usage is the union.
 
 ## Audit
 
